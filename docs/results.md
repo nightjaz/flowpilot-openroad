@@ -2,6 +2,10 @@
 
 All numbers below were parsed from preserved, real ORFS artifacts. They are not estimates or fabricated examples.
 
+## M13 imported-RTL smoke test
+
+FlowPilot imported the checked-in eight-bit counter through `flowpilot.toml`, staged its RTL and generated constraint outside the ORFS checkout, and completed the pinned Docker flow from synthesis through detailed routing. Run `counter_nangate45_20260827_155949_b8358d` finished with WNS 0.00 ns, TNS 0.00 ns, 0 setup and hold violations, cell area 95, wirelength 367, 0 routing overflow, and 0 DRC violations. Wall time was 7 seconds on the commissioning host. This proves the external-project path works for a small standard-cell RTL design; it is not a claim that arbitrary SoCs require no design-specific setup.
+
 ## M11 timing-path analysis
 
 FlowPilot analyzed the final OpenROAD STA reports for the selected `gcd`, `ibex`, and `aes` runs. After duplicate report sections were removed, the reports contained 2, 4, and 3 unique setup paths respectively. Observed combinational depths ranged from 1 to 36 cells; the highest fanouts printed on sampled paths were 8 for `gcd`, 171 for `ibex`, and 36 for `aes`. See `docs/learning/m11_timing_graph.md` and `reports/timing_*_m11.html` for scope and details.

@@ -23,6 +23,7 @@ from flowpilot.analysis.timing_graph import parse_sta_paths, TimingAnalysis
 from flowpilot.llm.advisor import (OpenAIResponsesProvider, advise,
                                    build_advisor_context,
                                    validate_advisor_response)
+from flowpilot.project import load_project, stage_project, write_project
 
 REPORT = """worst negative slack -1.25e-01
 total negative slack -4.7
@@ -74,6 +75,37 @@ def make_exp(run_id="run", **metrics):
     return Experiment(run_id, "gcd", "nangate45", {}, RunStatus.SUCCESS, Metrics(**metrics), fingerprint=run_id)
 
 class FlowPilotTests(unittest.TestCase):
+    def test_user_project_create_load_and_stage(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            rtl = root / "counter.v"
+            rtl.write_text("module counter(input clk); endmodule\n")
+            project_file = write_project(root / "flowpilot.toml", name="counter",
+                                         top_module="counter", platform="nangate45",
+                                         rtl=[rtl], clock_port="clk", clock_period_ns=10)
+            project = load_project(project_file)
+            self.assertEqual((project.name, project.top_module, project.clock_period_ns),
+                             ("counter", "counter", 10))
+            run_root = root / "run"
+            config = stage_project(project, run_root, docker=True)
+            text = config.read_text()
+            self.assertIn("export VERILOG_FILES = /work/input/counter.v", text)
+            self.assertIn("export SDC_FILE = /work/input/constraint.sdc", text)
+            self.assertIn("create_clock -name clk -period 10", (run_root / "input" / "constraint.sdc").read_text())
+            self.assertIn("set_output_delay 0", (run_root / "input" / "constraint.sdc").read_text())
+
+    def test_user_project_hash_changes_with_rtl(self):
+        project = load_project(Path(__file__).parents[1] / "examples" / "counter" / "flowpilot.toml")
+        first = project.content_hashes()
+        self.assertEqual(len(first[0]), 64)
+        self.assertEqual(project.die_area, (0, 0, 50, 50))
+        with TemporaryDirectory() as directory:
+            root = Path(directory); rtl = root / "counter.v"
+            rtl.write_text(project.rtl[0].read_text() + "// changed\n")
+            file = write_project(root / "flowpilot.toml", name="counter", top_module="counter",
+                                 platform="nangate45", rtl=[rtl], clock_port="clk", clock_period_ns=10)
+            self.assertNotEqual(first[0], load_project(file).content_hashes()[0])
+
     def test_openai_advisor_uses_strict_responses_schema(self):
         captured = {}
         class Response:
@@ -147,6 +179,19 @@ class FlowPilotTests(unittest.TestCase):
         parsed = parse_timing(REPORT)
         self.assertAlmostEqual(parsed.wns, -.125); self.assertAlmostEqual(parsed.tns, -4.7)
         self.assertEqual(parsed.setup_violations, 37); self.assertIsNone(parse_timing("malformed").wns)
+
+    def test_explicit_sta_timing_beats_repair_command_text(self):
+        text = """tns max 0.00
+wns max 0.00
+setup violation count 0
+hold violation count 0
+repair_timing -repair_tns 100
+Repair setup and hold violations...
+[INFO RSZ-0098] No setup violations found
+"""
+        parsed = parse_timing(text)
+        self.assertEqual((parsed.wns, parsed.tns, parsed.setup_violations,
+                          parsed.hold_violations), (0, 0, 0, 0))
 
     def test_physical_and_runtime_parsers(self):
         physical, runtime = parse_physical(REPORT), parse_runtime(REPORT)

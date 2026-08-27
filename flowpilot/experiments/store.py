@@ -22,8 +22,11 @@ CREATE TABLE IF NOT EXISTS optimization_decisions (session_id TEXT REFERENCES op
 CREATE TABLE IF NOT EXISTS advisor_outputs (advice_id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES experiments(run_id) ON DELETE CASCADE, provider TEXT NOT NULL, model TEXT NOT NULL, status TEXT NOT NULL, request_json TEXT NOT NULL, response_json TEXT NOT NULL, created_at TEXT NOT NULL);
 """
 
-def fingerprint(design: str, platform: str, parameters: dict[str, Any], tool_version: str | None) -> str:
-    canonical = json.dumps({"design": design, "platform": platform, "parameters": parameters, "tool_version": tool_version}, sort_keys=True, separators=(",", ":"))
+def fingerprint(design: str, platform: str, parameters: dict[str, Any], tool_version: str | None,
+                source_hash: str | None = None) -> str:
+    data = {"design": design, "platform": platform, "parameters": parameters, "tool_version": tool_version}
+    if source_hash is not None: data["source_hash"] = source_hash
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 class ExperimentStore:

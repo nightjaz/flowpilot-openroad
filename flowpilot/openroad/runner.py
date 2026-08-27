@@ -17,6 +17,9 @@ from flowpilot.openroad.artifacts import discover_artifacts
 from flowpilot.openroad.config import makefile_overrides, validate_parameters
 from flowpilot.parsers import parse_metrics
 from flowpilot.parsers.effective import parameter_effect, parse_effective_parameters
+from flowpilot.doctor import PINNED_ORFS_IMAGE
+from flowpilot.project import (STAGING_VERSION, FlowProject, load_project,
+                               stage_project)
 
 def _git_sha(path: Path) -> str | None:
     try: return subprocess.run(["git", "-C", str(path), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10, check=True).stdout.strip()
@@ -32,11 +35,20 @@ def _last_stage(text: str) -> tuple[str | None, str | None]:
     last = seen[-1] if seen else None
     return last, None if last == "final" else last
 
-def run_flow(design: str, platform: str = "nangate45", parameters: dict[str, Any] | None = None,
+def run_flow(design: str | None, platform: str = "nangate45", parameters: dict[str, Any] | None = None,
              *, orfs_dir: str | Path | None = None, workspace: str | Path = ".flowpilot/runs",
              database: str | Path = ".flowpilot/experiments.db", timeout: float = 7200,
-             force: bool = False, backend: str = "auto") -> Experiment:
+             force: bool = False, backend: str = "auto",
+             project: FlowProject | str | Path | None = None,
+             image: str = PINNED_ORFS_IMAGE) -> Experiment:
     parameters = validate_parameters(parameters or {})
+    project_spec = load_project(project) if isinstance(project, (str, Path)) else project
+    if project_spec:
+        if design and design != project_spec.name:
+            raise ValueError(f"design {design!r} does not match project name {project_spec.name!r}")
+        design, platform = project_spec.name, project_spec.platform
+    if not design:
+        raise ValueError("design is required unless --project is provided")
     orfs = Path(orfs_dir or os.environ.get("ORFS_ROOT", "")).expanduser().resolve()
     if not str(orfs_dir or os.environ.get("ORFS_ROOT", "")):
         raise ValueError("ORFS root is required: pass --orfs or set ORFS_ROOT")
@@ -47,7 +59,13 @@ def run_flow(design: str, platform: str = "nangate45", parameters: dict[str, Any
     use_docker = backend == "docker" or (backend == "auto" and docker_shell.is_file())
     if use_docker and not docker_shell.is_file(): raise ValueError(f"ORFS docker_shell not found: {docker_shell}")
     orfs_commit = _git_sha(orfs)
-    fp = fingerprint(design, platform, parameters, orfs_commit)
+    rtl_hash = constraint_hash = None
+    source_hash = None
+    if project_spec:
+        rtl_hash, constraint_hash = project_spec.content_hashes()
+        project_hash = hashlib.sha256(project_spec.source.read_bytes()).hexdigest()
+        source_hash = f"v{STAGING_VERSION}:{rtl_hash}:{constraint_hash}:{project_hash}"
+    fp = fingerprint(design, platform, parameters, orfs_commit, source_hash)
     store = ExperimentStore(database)
     existing = store.by_fingerprint(fp)
     if existing and not force:
@@ -63,20 +81,31 @@ def run_flow(design: str, platform: str = "nangate45", parameters: dict[str, Any
     run_root = Path(workspace).resolve() / run_id
     run_root.mkdir(parents=True, exist_ok=False)
     exp = Experiment(run_id, design, platform, parameters, fingerprint=fp, orfs_commit=orfs_commit,
+                     rtl_hash=rtl_hash, constraint_hash=constraint_hash,
                      flowpilot_commit=_git_sha(Path.cwd()), host={"hostname": host_platform.node(), "os": host_platform.platform(), "python": host_platform.python_version()})
     store.save(exp)
     config = flow_dir / "designs" / platform / design / "config.mk"
-    if not config.is_file():
+    if not project_spec and not config.is_file():
         exp.status = RunStatus.INVALID_CONFIG; exp.error = f"design config not found: {config}"; exp.completed_at = datetime.now(timezone.utc).isoformat(); store.save(exp); store.close(); return exp
     if use_docker:
         # docker_shell runs from /OpenROAD-flow-scripts/flow inside the image.
         # LEC is disabled to avoid the official image's AVX-512 SIGILL defect on
         # common consumer CPUs; physical implementation and signoff still run.
-        container_config = f"./designs/{platform}/{design}/config.mk"
-        cmd = [str(docker_shell), "env", "LEC_CHECK=0", "make", f"DESIGN_CONFIG={container_config}", f"FLOW_VARIANT={run_id}", *makefile_overrides(parameters)]
-        command_cwd = flow_dir
+        if project_spec:
+            config = stage_project(project_spec, run_root, docker=True)
+            container_config = f"/work/{config.relative_to(run_root).as_posix()}"
+            command_cwd = run_root
+        else:
+            container_config = f"./designs/{platform}/{design}/config.mk"
+            command_cwd = flow_dir
+        cmd = [str(docker_shell), "-i", image, "env", "LEC_CHECK=0", "make",
+               f"DESIGN_CONFIG={container_config}", f"FLOW_VARIANT={run_id}",
+               *makefile_overrides(parameters)]
     else:
-        cmd = ["make", "-C", str(flow_dir), f"DESIGN_CONFIG={config}", f"FLOW_VARIANT={run_id}", *makefile_overrides(parameters)]
+        if project_spec:
+            config = stage_project(project_spec, run_root, docker=False)
+        cmd = ["make", "-C", str(flow_dir), f"DESIGN_CONFIG={config}",
+               f"FLOW_VARIANT={run_id}", f"WORK_HOME={run_root}", *makefile_overrides(parameters)]
         command_cwd = None
     stdout_path, stderr_path = run_root / "stdout.log", run_root / "stderr.log"
     try:

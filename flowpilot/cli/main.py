@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 
 from flowpilot.diagnostics.engine import diagnose
+from flowpilot.doctor import (PINNED_ORFS_IMAGE, doctor_text, healthy,
+                              run_checks)
 from flowpilot.analysis.timing_graph import analyze_timing, write_timing_json
 from flowpilot.llm.advisor import (OpenAIResponsesProvider, advise,
                                    build_advisor_context,
@@ -22,6 +24,7 @@ from flowpilot.optimization.controller import optimize, sweep
 from flowpilot.optimization.benchmark import run_benchmark
 from flowpilot.parsers import parse_metrics
 from flowpilot.parsers.effective import parse_effective_parameters
+from flowpilot.project import load_project, write_project
 from flowpilot.reports.html import (text_report, write_benchmark_csv,
                                     write_benchmark_html, write_html,
                                     write_method_comparison, write_optimization_html,
@@ -40,10 +43,13 @@ def _values(text: str) -> list[float]:
     while current <= stop + step/1000: values.append(round(current, 10)); current += step
     return values
 
-def _common(parser):
-    parser.add_argument("design"); parser.add_argument("--platform", default="nangate45")
+def _common(parser, *, allow_project=True, runner_image=True):
+    parser.add_argument("design", nargs="?" if allow_project else None)
+    if allow_project: parser.add_argument("--project", help="flowpilot.toml for a user RTL design")
+    parser.add_argument("--platform", default="nangate45")
     parser.add_argument("--orfs"); parser.add_argument("--db", default=".flowpilot/experiments.db")
     parser.add_argument("--backend", choices=("auto", "docker", "native"), default="auto")
+    if runner_image: parser.add_argument("--orfs-image", default=PINNED_ORFS_IMAGE)
     parser.add_argument("--timeout", type=float, default=7200); parser.add_argument("-p", "--parameter", action="append", default=[], metavar="NAME=VALUE")
 
 def build_parser():
@@ -61,7 +67,7 @@ def build_parser():
     p.add_argument("--budget", type=int, default=4, help="maximum runs per design")
     p.add_argument("--html", help="aggregate HTML path"); p.add_argument("--csv", help="aggregate CSV path")
     p = sub.add_parser("autotuner-compare", help="controlled FlowPilot vs OpenROAD AutoTuner comparison")
-    _common(p); p.add_argument("--config", required=True); p.add_argument("--budget", type=int, default=4)
+    _common(p, allow_project=False, runner_image=False); p.add_argument("--config", required=True); p.add_argument("--budget", type=int, default=4)
     p.add_argument("--algorithm", choices=("random", "hyperopt", "ax", "optuna", "pbt"), default="random")
     p.add_argument("--seed", type=int, default=42); p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--openroad-threads", type=int, default=8); p.add_argument("--image", default="flowpilot/autotuner:orfs-6b279")
@@ -81,28 +87,75 @@ def build_parser():
     p.add_argument("--response-file", help="offline JSON response to validate with --provider file")
     p.add_argument("--recent", type=int, default=5); p.add_argument("--timeout", type=float, default=60)
     p.add_argument("--html"); p.add_argument("--json")
+    p = sub.add_parser("doctor", help="check whether this machine is ready to run FlowPilot")
+    p.add_argument("--orfs"); p.add_argument("--image", default=PINNED_ORFS_IMAGE)
+    p = sub.add_parser("demo", help="run the small built-in ORFS gcd demonstration")
+    p.add_argument("--orfs"); p.add_argument("--db", default=".flowpilot/experiments.db")
+    p.add_argument("--backend", choices=("auto", "docker", "native"), default="docker")
+    p.add_argument("--image", default=PINNED_ORFS_IMAGE); p.add_argument("--timeout", type=float, default=1800)
+    p.add_argument("--html", default=".flowpilot/reports/demo_gcd.html")
+    p = sub.add_parser("init-design", help="create flowpilot.toml for a user RTL design")
+    p.add_argument("--name", required=True); p.add_argument("--rtl", action="append", required=True)
+    p.add_argument("--top", required=True); p.add_argument("--clock-port", required=True)
+    p.add_argument("--clock-period", type=float, required=True); p.add_argument("--platform", default="nangate45")
+    p.add_argument("--sdc"); p.add_argument("--output", default="flowpilot.toml"); p.add_argument("--force", action="store_true")
     p = sub.add_parser("reparse", help="re-read artifacts for an existing run"); p.add_argument("run_id"); p.add_argument("--db", default=".flowpilot/experiments.db")
     p = sub.add_parser("history"); p.add_argument("design", nargs="?"); p.add_argument("--db", default=".flowpilot/experiments.db")
     p = sub.add_parser("compare"); p.add_argument("run_ids", nargs="+"); p.add_argument("--db", default=".flowpilot/experiments.db")
     sub.add_parser("knobs", help="show supported safe parameters")
     return parser
 
-def _options(args): return {"orfs_dir": args.orfs, "database": args.db, "timeout": args.timeout, "backend": args.backend}
+def _options(args):
+    options = {"orfs_dir": args.orfs, "database": args.db, "timeout": args.timeout, "backend": args.backend}
+    if hasattr(args, "project"): options["project"] = args.project
+    if hasattr(args, "orfs_image"): options["image"] = args.orfs_image
+    return options
+
+def _target(args):
+    if getattr(args, "project", None):
+        project = load_project(args.project)
+        if args.design and args.design != project.name:
+            raise ValueError(f"design {args.design!r} does not match project name {project.name!r}")
+        return project.name, project.platform
+    if not args.design: raise ValueError("design is required unless --project is provided")
+    return args.design, args.platform
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "doctor":
+            checks = run_checks(args.orfs, args.image); print(doctor_text(checks))
+            return 0 if healthy(checks) else 2
+        if args.command == "init-design":
+            result = write_project(args.output, name=args.name, top_module=args.top,
+                                   platform=args.platform, rtl=args.rtl,
+                                   clock_port=args.clock_port, clock_period_ns=args.clock_period,
+                                   sdc=args.sdc, force=args.force)
+            print(f"Created: {result}\nNext: flowpilot baseline --project {result.name} --orfs <ORFS_ROOT>")
+            return 0
+        if args.command == "demo":
+            checks = run_checks(args.orfs, args.image)
+            if not healthy(checks):
+                print(doctor_text(checks)); return 2
+            exp = run_flow("gcd", "nangate45", {}, orfs_dir=args.orfs,
+                           database=args.db, timeout=args.timeout, backend=args.backend,
+                           image=args.image)
+            print(text_report(exp)); print(f"HTML: {write_html(exp, args.html)}")
+            return 0 if exp.status.value == "success" else 2
         if args.command == "knobs":
             for spec in PARAMETERS.values(): print(f"{spec.name:40} {spec.stage:10} [{spec.minimum},{spec.maximum}] {spec.purpose}")
             return 0
         if args.command in {"run", "baseline"}:
-            exp = run_flow(args.design, args.platform, _params(args.parameter), **_options(args)); print(text_report(exp)); return 0 if exp.status.value == "success" else 2
+            design, platform = _target(args)
+            exp = run_flow(design, platform, _params(args.parameter), **_options(args)); print(text_report(exp)); return 0 if exp.status.value == "success" else 2
         if args.command == "sweep":
-            runs = sweep(args.design, args.param, _values(args.values), platform=args.platform, base_parameters=_params(args.parameter), **_options(args))
+            design, platform = _target(args)
+            runs = sweep(design, args.param, _values(args.values), platform=platform, base_parameters=_params(args.parameter), **_options(args))
             for exp in runs: print(f"{exp.run_id}\t{exp.status.value}\tWNS={exp.metrics.wns}\tcongestion={exp.metrics.congestion}")
             return 0
         if args.command == "optimize":
-            result = optimize(args.design, platform=args.platform, parameters=_params(args.parameter), objective=args.objective, budget=args.budget, **_options(args))
+            design, platform = _target(args)
+            result = optimize(design, platform=platform, parameters=_params(args.parameter), objective=args.objective, budget=args.budget, **_options(args))
             for decision in result.decisions:
                 print(f"{decision.ordinal:02d} {decision.decision:6} {decision.run_id} -- {decision.reason}")
             report = args.html or f".flowpilot/reports/{result.session_id}.html"

@@ -2,7 +2,7 @@
 
 FlowPilot is a deterministic, explainable experimentation framework for OpenROAD Flow Scripts (ORFS). It runs RTL-to-GDS configurations, converts reports into canonical metrics, diagnoses physical-design bottlenecks, and explores only relevant, documented flow knobs. An LLM is neither used nor required.
 
-> Status: M1–M12 are operational: real `gcd`, `ibex`, and `aes` evaluation, a pinned equal-budget OpenROAD AutoTuner comparison, STA timing-path graph analysis, and a strictly validated optional LLM advisor. The deterministic system does not require an LLM, and FlowPilot never fabricates QoR.
+> Status: M1–M13 are operational. In addition to the benchmark, analysis, and optimization features, a new user can now run a checked-in design or import their own RTL without modifying the OpenROAD repository. The deterministic system does not require an LLM, and FlowPilot never fabricates QoR.
 
 ## Real result at a glance
 
@@ -22,16 +22,37 @@ RTL + constraints -> isolated ORFS run -> artifact discovery -> report parsers
 
 ## Quick start
 
-Requirements: Python 3.10+, GNU Make, and a pinned checkout of `OpenROAD-flow-scripts`.
+The easiest supported environment is Ubuntu 24.04, including Ubuntu under WSL 2, with Git, Python 3.10+, and Docker already installed. The setup script installs FlowPilot, checks out the exact tested ORFS revision, and downloads the exact tested container image.
 
 ```bash
-git clone https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts.git external/OpenROAD-flow-scripts
-git -C external/OpenROAD-flow-scripts checkout <PINNED_COMMIT>
-python -m pip install -e .
-flowpilot baseline gcd --platform nangate45 --orfs external/OpenROAD-flow-scripts
+git clone https://github.com/nightjaz/flowpilot-openroad.git
+cd flowpilot-openroad
+bash scripts/setup.sh
+source .venv/bin/activate
+flowpilot doctor --orfs external/OpenROAD-flow-scripts
+flowpilot demo --orfs external/OpenROAD-flow-scripts
 ```
 
-The exact ORFS commit is read from Git and stored with every experiment. Set `ORFS_ROOT` instead of passing `--orfs` if preferred.
+`doctor` explains any missing prerequisite. `demo` runs the ORFS `gcd` design and writes `.flowpilot/reports/demo_gcd.html`. The OpenROAD container is several gigabytes, so the first setup takes much longer than later runs.
+
+## Run your own RTL
+
+This is the important tool workflow. Create a small project file that points at your Verilog, then run it:
+
+```bash
+flowpilot init-design --name my_chip --rtl rtl/my_chip.v --top my_chip \
+  --clock-port clk --clock-period 10
+flowpilot baseline --project flowpilot.toml \
+  --orfs external/OpenROAD-flow-scripts
+flowpilot optimize --project flowpilot.toml \
+  --orfs external/OpenROAD-flow-scripts --objective timing --budget 4
+```
+
+FlowPilot copies the source files into an isolated run directory, creates a basic clock constraint when no SDC is supplied, generates the ORFS configuration, runs the pinned container, parses the output, saves the experiment, and produces a report. It does **not** copy files into or edit the ORFS checkout. Edit `flowpilot.toml` to list more RTL files, provide `sdc = "constraints/design.sdc"`, or choose another installed ORFS platform. The checked-in [`examples/counter/flowpilot.toml`](examples/counter/flowpilot.toml) is a complete working example.
+
+The exact ORFS commit, container digest, source hashes, and effective parameters are stored with every experiment. Set `ORFS_ROOT` instead of passing `--orfs` if preferred.
+
+## More commands
 
 ```bash
 flowpilot sweep gcd --platform nangate45 --orfs "$ORFS_ROOT" \
@@ -73,7 +94,9 @@ Each experiment records parameters, artifacts and hashes, timestamps, host detai
 
 ## Limitations
 
-- ORFS is not vendored or installed automatically; its heavyweight toolchain is an environment prerequisite.
+- Docker and enough disk space for the OpenROAD image are still prerequisites; `scripts/setup.sh` installs repository dependencies but does not install Docker itself.
+- The generated SDC is intentionally basic and assumes one clock. Designs with generated clocks, I/O exceptions, multiple clock domains, macros, custom libraries, or special power requirements should supply their own SDC and ORFS-compatible configuration details.
+- Automatic floorplanning can be unsuitable for extremely small designs. The example counter shows optional fixed `die_area` and `core_area` entries.
 - Report formats vary by ORFS version. Parsers are tolerant, but a new pinned release should add fixtures before use.
 - Timing graph structures cover the paths emitted by the selected STA report, not every full-chip path, and are not an STA replacement.
 - LLM explanations may be wrong. They are advisory only; unknown, irrelevant, malformed, repeated, and out-of-range experiment proposals are rejected deterministically.

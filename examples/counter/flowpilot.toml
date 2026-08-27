@@ -1,0 +1,16 @@
+[design]
+name = "counter"
+top_module = "counter"
+platform = "nangate45"
+rtl = ["counter.v"]
+
+[clock]
+port = "clk"
+period_ns = 10
+
+[floorplan]
+# This deliberately roomy floorplan lets the tiny example fit the platform's
+# default power grid. Most real designs can omit this section and use automatic
+# floorplan sizing.
+die_area = [0, 0, 50, 50]
+core_area = [5, 5, 45, 45]
