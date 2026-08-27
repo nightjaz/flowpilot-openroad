@@ -1,12 +1,12 @@
 # FlowPilot
 
-FlowPilot is a deterministic, explainable experimentation framework for OpenROAD Flow Scripts (ORFS). It runs RTL-to-GDS configurations, converts reports into canonical metrics, diagnoses physical-design bottlenecks, and explores only relevant, documented flow knobs. An LLM is neither used nor required.
+FlowPilot is a deterministic, explainable RTL-to-GDS analysis and PPA optimization tool for OpenROAD Flow Scripts (ORFS). It converts final timing, power, area, routing, and runtime reports into canonical metrics, diagnoses physical-design bottlenecks, and explores only relevant, documented flow knobs. An LLM is neither used nor required.
 
-> Status: M1–M13 are operational. In addition to the benchmark, analysis, and optimization features, a new user can now run a checked-in design or import their own RTL without modifying the OpenROAD repository. The deterministic system does not require an LLM, and FlowPilot never fabricates QoR.
+> Status: M1–M14 are operational. Final OpenSTA power is tracked as internal, switching, leakage, and total watts; `power` is an optimization objective and a Pareto dimension. A new user can run a checked-in design or import their own RTL without modifying the OpenROAD repository. FlowPilot never fabricates QoR.
 
 ## Real result at a glance
 
-In a fixed four-run-per-design campaign, FlowPilot improved `gcd` WNS from -0.171 to -0.168 ns, kept the already timing-clean `ibex` baseline at +0.001 ns, and improved `aes` from +0.001 to +0.002 ns while reducing its area 2.29%. All 12 selected-budget runs completed with zero final routing overflow and zero DRCs. See `docs/results.md` for provenance, costs, and Pareto alternatives.
+In a fixed four-run-per-design campaign, FlowPilot improved `gcd` WNS from -0.171 to -0.168 ns, kept the already timing-clean `ibex` baseline at +0.001 ns, and improved `aes` from +0.001 to +0.002 ns while reducing its area 2.29%. A separate four-run power objective selected a `gcd` point at 6.26 mW, 7.5% below its 6.77 mW baseline, while retaining its slight timing trade-off on the Pareto frontier. All selected runs completed with zero final routing overflow and zero DRCs. See `docs/results.md` for provenance and limitations.
 
 ## Architecture
 
@@ -59,6 +59,8 @@ flowpilot sweep gcd --platform nangate45 --orfs "$ORFS_ROOT" \
   --param PLACE_DENSITY_LB_ADDON --values 0.0,0.1,0.3
 flowpilot optimize gcd --platform nangate45 --orfs "$ORFS_ROOT" \
   --objective timing --budget 10
+flowpilot optimize gcd --platform nangate45 --orfs "$ORFS_ROOT" \
+  --objective power --budget 10
 flowpilot benchmark gcd ibex aes --platform nangate45 --orfs "$ORFS_ROOT" \
   --objective timing --budget 4
 docker build -f docker/autotuner.Dockerfile -t flowpilot/autotuner:orfs-6b279 .
@@ -72,7 +74,7 @@ flowpilot compare <run-1> <run-2>
 flowpilot knobs
 ```
 
-Runs, including failures, live under `.flowpilot/runs/`; normalized records and optimization decisions live in `.flowpilot/experiments.db`. A configuration fingerprint prevents accidental duplicate work. `optimize` automatically writes an HTML experiment history and Pareto plot under `.flowpilot/reports/`. `benchmark` applies the same objective and budget to every named design and generates aggregate HTML/CSV plus per-design reports. Pass the Python API's `force=True` only when a deliberate repeat is required.
+Runs, including failures, live under `.flowpilot/runs/`; normalized records and optimization decisions live in `.flowpilot/experiments.db`. A configuration fingerprint prevents accidental duplicate work. `optimize` supports `timing`, `power`, `area`, and `balanced` objectives and writes an HTML experiment history and Pareto plot under `.flowpilot/reports/`. The Pareto test uses performance (WNS), total power, cell area, and congestion. `benchmark` applies the same objective and budget to every named design and generates aggregate HTML/CSV plus per-design reports. Pass the Python API's `force=True` only when a deliberate repeat is required.
 
 `autotuner-compare` runs the pinned official AutoTuner source inside a reproducible derived ORFS image, imports all trials into SQLite, and compares canonical physical metrics. Use `--reuse-experiment NAME` to regenerate reports from a completed AutoTuner campaign without consuming another run budget.
 
@@ -96,6 +98,7 @@ Each experiment records parameters, artifacts and hashes, timestamps, host detai
 
 - Docker and enough disk space for the OpenROAD image are still prerequisites; `scripts/setup.sh` installs repository dependencies but does not install Docker itself.
 - The generated SDC is intentionally basic and assumes one clock. Designs with generated clocks, I/O exceptions, multiple clock domains, macros, custom libraries, or special power requirements should supply their own SDC and ORFS-compatible configuration details.
+- Power is OpenSTA's post-route estimate, not a chip measurement. Switching power is only comparable when runs use the same clock, input activity assumptions, libraries, voltage, and process corner. Workload-accurate power requires realistic activity data such as VCD/SAIF in an ORFS flow configured to read it.
 - Automatic floorplanning can be unsuitable for extremely small designs. The example counter shows optional fixed `die_area` and `core_area` entries.
 - Report formats vary by ORFS version. Parsers are tolerant, but a new pinned release should add fixtures before use.
 - Timing graph structures cover the paths emitted by the selected STA report, not every full-chip path, and are not an STA replacement.

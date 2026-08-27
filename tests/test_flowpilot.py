@@ -16,9 +16,10 @@ from flowpilot.optimization.benchmark import run_benchmark
 from flowpilot.parsers import parse_metrics
 from flowpilot.parsers.effective import parameter_effect, parse_effective_parameters
 from flowpilot.parsers.physical import parse_physical
+from flowpilot.parsers.power import parse_power
 from flowpilot.parsers.runtime import parse_runtime
 from flowpilot.parsers.timing import parse_timing
-from flowpilot.reports.html import write_benchmark_csv, write_benchmark_html
+from flowpilot.reports.html import text_report, write_benchmark_csv, write_benchmark_html
 from flowpilot.analysis.timing_graph import parse_sta_paths, TimingAnalysis
 from flowpilot.llm.advisor import (OpenAIResponsesProvider, advise,
                                    build_advisor_context,
@@ -200,6 +201,35 @@ Repair setup and hold violations...
         self.assertEqual(physical.drc_count, 0); self.assertAlmostEqual(runtime.runtime_sec, 231.5)
         self.assertEqual(runtime.stage_runtimes["placement"], 42)
 
+    def test_power_parser_breakdown_json_precedence_and_units(self):
+        report = """finish report_power
+Group Internal Switching Leakage Total Power (Watts)
+Total 8.32e-06 1.80e-06 1.39e-06 1.15e-05 100.0%
+Total power: 99 mW
+"finish__power__internal__total": 8.31979e-06,
+"finish__power__switching__total": 1.79975e-06,
+"finish__power__leakage__total": 1.38841e-06,
+"finish__power__total": 1.1508e-05
+"""
+        power = parse_power(report)
+        self.assertEqual((power.internal_power_w, power.switching_power_w,
+                          power.leakage_power_w, power.total_power_w),
+                         (8.31979e-06, 1.79975e-06, 1.38841e-06, 1.1508e-05))
+        self.assertEqual(parse_power("Total power: 6.41e-03 W").total_power_w, .00641)
+        self.assertEqual(parse_metrics([report]).total_power_w, 1.1508e-05)
+        exp = make_exp(total_power_w=1.1508e-05, internal_power_w=8.31979e-06,
+                       switching_power_w=1.79975e-06, leakage_power_w=1.38841e-06)
+        rendered = text_report(exp)
+        self.assertIn("Total: 11.51 µW", rendered)
+        self.assertIn("OpenSTA report_power", rendered)
+
+    def test_real_orfs_counter_power_fixture(self):
+        text = (Path(__file__).parent / "fixtures" / "orfs_counter_power_real_excerpt.rpt").read_text()
+        power = parse_power(text)
+        self.assertEqual((power.internal_power_w, power.switching_power_w,
+                          power.leakage_power_w, power.total_power_w),
+                         (8.32e-06, 1.80e-06, 1.39e-06, 1.15e-05))
+
     def test_final_routing_congestion_overrides_weighted_cost(self):
         text = """Routability final weighted congestion: 0.8058
 Final congestion report:
@@ -242,6 +272,18 @@ Total 309040 94036 30.43% 0 / 0 / 0
                 self.assertEqual(loaded.metrics.wns, -.1); self.assertEqual(loaded.parameters["PLACE_DENSITY"], .6)
                 self.assertEqual(store.by_fingerprint("run").run_id, "run")
         self.assertEqual(fingerprint("gcd","nangate45",{"x":1},"sha"), fingerprint("gcd","nangate45",{"x":1},"sha"))
+
+    def test_power_objective_and_pareto(self):
+        base = make_exp("base", wns=-.1, total_power_w=.010,
+                        standard_cell_area=100, congestion=0, runtime_sec=10, drc_count=0)
+        lower = make_exp("lower", wns=-.1, total_power_w=.006,
+                         standard_cell_area=100, congestion=0, runtime_sec=10, drc_count=0)
+        self.assertGreater(score(lower, base, "power"), score(base, base, "power"))
+        self.assertTrue(dominates(lower, base))
+        self.assertEqual(frontier([base, lower]), [lower])
+        missing = make_exp("missing", wns=-.1, standard_cell_area=100,
+                           congestion=0, runtime_sec=10, drc_count=0)
+        self.assertEqual(score(missing, base, "power"), float("-inf"))
 
     def test_diagnosis(self):
         result = diagnose(make_exp(wns=-.2, tns=-3, congestion=.16, utilization=.77, drc_count=0))
@@ -306,6 +348,7 @@ Total 309040 94036 30.43% 0 / 0 / 0
             csv = write_benchmark_csv(result, Path(directory) / "benchmark.csv")
             self.assertIn("ibex", html.read_text())
             self.assertIn("wns_improvement_pct", csv.read_text())
+            self.assertIn("power_improvement_pct", csv.read_text())
 
     def test_autotuner_metrics_import(self):
         with TemporaryDirectory() as directory:
@@ -318,11 +361,14 @@ Total 309040 94036 30.43% 0 / 0 / 0
             (physical / "metrics.json").write_text(json.dumps({
                 "finish": {"timing__setup__ws": -0.02, "timing__setup__tns": -1.1,
                            "design__instance__area": 900, "design__core__area": 1100,
-                           "design__instance__utilization": 81.8},
+                           "design__instance__utilization": 81.8,
+                           "power__internal__total": .003, "power__switching__total": .002,
+                           "power__leakage__total": .001, "power__total": .006},
                 "detailedroute": {"route__drc_errors": 0, "route__wirelength": 5000}
             }))
             trials = import_trials(root)
             self.assertEqual(len(trials), 1)
             self.assertEqual((trials[0].score, trials[0].metrics.wns, trials[0].metrics.drc_count), (1.25, -.02, 0))
+            self.assertEqual(trials[0].metrics.total_power_w, .006)
 
 if __name__ == "__main__": unittest.main()

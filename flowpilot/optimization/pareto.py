@@ -4,6 +4,7 @@ from flowpilot.optimization.objective import feasible
 def _values(exp: Experiment):
     m = exp.metrics
     return (-(m.wns if m.wns is not None else float("-inf")),
+            m.total_power_w if m.total_power_w is not None else float("inf"),
             m.standard_cell_area if m.standard_cell_area is not None else float("inf"),
             m.congestion if m.congestion is not None else float("inf"))
 

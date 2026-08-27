@@ -10,6 +10,12 @@ from flowpilot.experiments.models import Experiment
 from flowpilot.optimization.objective import score
 from flowpilot.analysis.timing_graph import TimingAnalysis
 
+def _power_value(watts):
+    if watts is None: return "N/A"
+    if abs(watts) < 1e-3: return f"{watts * 1e6:.4g} µW"
+    if abs(watts) < 1: return f"{watts * 1e3:.4g} mW"
+    return f"{watts:.4g} W"
+
 def text_report(exp: Experiment) -> str:
     m = exp.metrics
     value = lambda x, unit="": "N/A" if x is None else f"{x:.4g}{unit}"
@@ -34,6 +40,14 @@ Utilization: {value(None if m.utilization is None else 100*m.utilization, '%')}
 Wirelength: {value(m.wirelength)}
 Congestion: {value(None if m.congestion is None else 100*m.congestion, '%')}
 DRC violations: {value(m.drc_count)}
+
+Power
+-----
+Total: {_power_value(m.total_power_w)}
+Internal: {_power_value(m.internal_power_w)}
+Switching: {_power_value(m.switching_power_w)}
+Leakage: {_power_value(m.leakage_power_w)}
+Method: OpenSTA report_power using the activity assumptions in the ORFS run
 
 Runtime
 -------
@@ -126,12 +140,12 @@ def write_optimization_html(result, destination: str | Path) -> Path:
         parameters = json.dumps(exp.parameters, sort_keys=True) or "defaults"
         pareto = "yes" if exp in result.pareto else ""
         rows.append("<tr>" + "".join(f"<td>{html.escape(str(value))}</td>" for value in (
-            index, exp.run_id, parameters, m.wns, m.tns, m.standard_cell_area,
+            index, exp.run_id, parameters, m.wns, m.tns, m.total_power_w, m.standard_cell_area,
             m.wirelength, m.congestion, m.drc_count, m.runtime_sec,
             f"{score(exp, result.baseline, result.objective):.4f}", verdict, pareto, reason,
         )) + "</tr>")
-    headers = ("#", "Run", "Requested parameters", "WNS", "TNS", "Cell area", "Wirelength", "Congestion", "DRC", "Runtime (s)", "Score", "Decision", "Pareto", "Explanation")
-    destination.write_text(f"""<!doctype html><html><head><meta charset='utf-8'><title>FlowPilot optimization {html.escape(result.session_id)}</title><style>body{{font:14px system-ui;margin:32px;color:#172033}}.summary{{display:flex;gap:18px}}.card{{background:#f4f7fb;padding:18px;border-radius:12px}}table{{border-collapse:collapse;width:100%;margin-top:18px}}th,td{{padding:8px;border-bottom:1px solid #dbe2ea;text-align:left;vertical-align:top}}th{{position:sticky;top:0;background:white}}code{{color:#6246ea}}svg{{max-width:760px;width:100%;background:#f8fafc;border-radius:12px}}.axis{{stroke:#475569;stroke-width:1}}</style></head><body><h1>FlowPilot autonomous optimization</h1><div class='summary'><div class='card'><b>Session</b><br>{html.escape(result.session_id)}</div><div class='card'><b>Objective</b><br>{html.escape(result.objective)}</div><div class='card'><b>Baseline</b><br>{html.escape(result.baseline.run_id)}</div><div class='card'><b>Best</b><br>{html.escape(result.best.run_id)}</div></div><h2>Pareto view</h2><p>Green points are nondominated across WNS, cell area, and congestion. Horizontal: lower area is better. Vertical: higher WNS is better.</p><svg viewBox='0 0 740 320' role='img' aria-label='WNS versus standard-cell area'><line class='axis' x1='45' y1='285' x2='710' y2='285'/><line class='axis' x1='45' y1='285' x2='45' y2='35'/>{''.join(points)}<text x='330' y='312'>standard-cell area →</text><text x='8' y='170' transform='rotate(-90 8 170)'>WNS →</text></svg><h2>Experiment history</h2><table><thead><tr>{''.join(f'<th>{h}</th>' for h in headers)}</tr></thead><tbody>{''.join(rows)}</tbody></table></body></html>""", encoding="utf-8")
+    headers = ("#", "Run", "Requested parameters", "WNS", "TNS", "Power (W)", "Cell area", "Wirelength", "Congestion", "DRC", "Runtime (s)", "Score", "Decision", "Pareto", "Explanation")
+    destination.write_text(f"""<!doctype html><html><head><meta charset='utf-8'><title>FlowPilot optimization {html.escape(result.session_id)}</title><style>body{{font:14px system-ui;margin:32px;color:#172033}}.summary{{display:flex;gap:18px}}.card{{background:#f4f7fb;padding:18px;border-radius:12px}}table{{border-collapse:collapse;width:100%;margin-top:18px}}th,td{{padding:8px;border-bottom:1px solid #dbe2ea;text-align:left;vertical-align:top}}th{{position:sticky;top:0;background:white}}code{{color:#6246ea}}svg{{max-width:760px;width:100%;background:#f8fafc;border-radius:12px}}.axis{{stroke:#475569;stroke-width:1}}</style></head><body><h1>FlowPilot autonomous optimization</h1><div class='summary'><div class='card'><b>Session</b><br>{html.escape(result.session_id)}</div><div class='card'><b>Objective</b><br>{html.escape(result.objective)}</div><div class='card'><b>Baseline</b><br>{html.escape(result.baseline.run_id)}</div><div class='card'><b>Best</b><br>{html.escape(result.best.run_id)}</div></div><h2>Pareto view</h2><p>Green points are nondominated across WNS, total power, cell area, and congestion. The visible projection uses area and WNS; exact power values are in the table. Horizontal: lower area is better. Vertical: higher WNS is better.</p><svg viewBox='0 0 740 320' role='img' aria-label='WNS versus standard-cell area'><line class='axis' x1='45' y1='285' x2='710' y2='285'/><line class='axis' x1='45' y1='285' x2='45' y2='35'/>{''.join(points)}<text x='330' y='312'>standard-cell area →</text><text x='8' y='170' transform='rotate(-90 8 170)'>WNS →</text></svg><h2>Experiment history</h2><table><thead><tr>{''.join(f'<th>{h}</th>' for h in headers)}</tr></thead><tbody>{''.join(rows)}</tbody></table><p><small>Power is the final OpenSTA report_power estimate and depends on the activity assumptions used by ORFS.</small></p></body></html>""", encoding="utf-8")
     return destination
 
 
@@ -156,6 +170,8 @@ def benchmark_rows(result):
             # example 1 ps to 2 ps appears as +100%). Publish the ns delta.
             "wns_improvement_pct": None if b.wns is None or abs(b.wns) < .01 else _delta(m.wns, b.wns, higher_is_better=True),
             "baseline_tns": b.tns, "best_tns": m.tns,
+            "baseline_power_w": b.total_power_w, "best_power_w": m.total_power_w,
+            "power_improvement_pct": _delta(m.total_power_w, b.total_power_w),
             "baseline_area": b.standard_cell_area, "best_area": m.standard_cell_area,
             "area_improvement_pct": _delta(m.standard_cell_area, b.standard_cell_area),
             "baseline_wirelength": b.wirelength, "best_wirelength": m.wirelength,
@@ -185,11 +201,12 @@ def write_benchmark_html(result, destination: str | Path) -> Path:
     destination.parent.mkdir(parents=True, exist_ok=True)
     rows = benchmark_rows(result)
     columns = ("design", "status", "baseline_wns", "best_wns", "wns_delta_ns", "wns_improvement_pct",
+               "baseline_power_w", "best_power_w", "power_improvement_pct",
                "baseline_area", "best_area", "area_improvement_pct", "baseline_wirelength",
                "best_wirelength", "best_congestion", "best_drc", "experiments", "failures",
                "measured_runtime_sec", "pareto_points")
     body = "".join("<tr>" + "".join(f"<td>{html.escape(str(row[column]))}</td>" for column in columns) + "</tr>" for row in rows)
-    destination.write_text(f"""<!doctype html><html><head><meta charset='utf-8'><title>FlowPilot benchmark</title><style>body{{font:14px system-ui;margin:32px;color:#172033}}.card{{display:inline-block;background:#f4f7fb;padding:18px;margin:0 12px 18px 0;border-radius:12px}}table{{border-collapse:collapse;width:100%}}th,td{{padding:9px;border-bottom:1px solid #dbe2ea;text-align:left}}th{{background:#f8fafc}}.note{{color:#526071}}</style></head><body><h1>FlowPilot multi-design benchmark</h1><div class='card'><b>Platform</b><br>{html.escape(result.platform)}</div><div class='card'><b>Objective</b><br>{html.escape(result.objective)}</div><div class='card'><b>Budget/design</b><br>{result.budget_per_design}</div><div class='card'><b>Total experiments</b><br>{result.total_experiments}</div><p class='note'>Improvement columns are percentages relative to each design's baseline. Runtime is the sum of measured ORFS run times, even when this invocation reused cached experiments.</p><table><thead><tr>{''.join(f'<th>{html.escape(column)}</th>' for column in columns)}</tr></thead><tbody>{body}</tbody></table></body></html>""", encoding="utf-8")
+    destination.write_text(f"""<!doctype html><html><head><meta charset='utf-8'><title>FlowPilot benchmark</title><style>body{{font:14px system-ui;margin:32px;color:#172033}}.card{{display:inline-block;background:#f4f7fb;padding:18px;margin:0 12px 18px 0;border-radius:12px}}table{{border-collapse:collapse;width:100%}}th,td{{padding:9px;border-bottom:1px solid #dbe2ea;text-align:left}}th{{background:#f8fafc}}.note{{color:#526071}}</style></head><body><h1>FlowPilot multi-design benchmark</h1><div class='card'><b>Platform</b><br>{html.escape(result.platform)}</div><div class='card'><b>Objective</b><br>{html.escape(result.objective)}</div><div class='card'><b>Budget/design</b><br>{result.budget_per_design}</div><div class='card'><b>Total experiments</b><br>{result.total_experiments}</div><p class='note'>Improvement columns are percentages relative to each design's baseline. Runtime is the sum of measured ORFS run times, even when this invocation reused cached experiments. Power is the final OpenSTA estimate and depends on identical activity assumptions for a fair comparison.</p><table><thead><tr>{''.join(f'<th>{html.escape(column)}</th>' for column in columns)}</tr></thead><tbody>{body}</tbody></table></body></html>""", encoding="utf-8")
     return destination
 
 
@@ -208,6 +225,10 @@ def method_comparison_rows(flowpilot_result, autotuner_result):
     for method, metrics, trials, run_id, policy in candidates:
         rows.append({"method": method, "run_or_trial": run_id, "policy": policy, "trials": trials,
                      "wns": metrics.wns, "tns": metrics.tns,
+                     "total_power_w": metrics.total_power_w,
+                     "internal_power_w": metrics.internal_power_w,
+                     "switching_power_w": metrics.switching_power_w,
+                     "leakage_power_w": metrics.leakage_power_w,
                      "cell_area": metrics.standard_cell_area, "core_area": metrics.core_area,
                      "utilization": metrics.utilization, "wirelength": metrics.wirelength,
                      "congestion": metrics.congestion, "drc": metrics.drc_count,
@@ -225,5 +246,5 @@ def write_method_comparison(flowpilot_result, autotuner_result, destination: str
         writer.writeheader(); writer.writerows(rows)
     columns = tuple(rows[0])
     body = "".join("<tr>" + "".join(f"<td>{html.escape(str(row[column]))}</td>" for column in columns) + "</tr>" for row in rows)
-    destination.write_text(f"""<!doctype html><html><head><meta charset='utf-8'><title>FlowPilot vs AutoTuner</title><style>body{{font:14px system-ui;margin:36px;color:#172033}}.card{{background:#f4f7fb;padding:18px;border-radius:12px;margin-bottom:20px}}table{{border-collapse:collapse;width:100%}}th,td{{padding:10px;border-bottom:1px solid #dbe2ea;text-align:left}}th{{background:#f8fafc}}code{{color:#6246ea}}</style></head><body><h1>Default ORFS vs FlowPilot vs OpenROAD AutoTuner</h1><div class='card'>Design: <b>{html.escape(flowpilot_result.baseline.design)}</b> · Platform: <b>{html.escape(flowpilot_result.baseline.platform)}</b><br>FlowPilot budget: {len(flowpilot_result.experiments)} · AutoTuner budget: {autotuner_result.budget} · AutoTuner algorithm: {html.escape(autotuner_result.algorithm)} · Seed: {autotuner_result.seed}<br><small>Method-specific scalar scores are not compared because they encode different objective functions. The table compares canonical physical results.</small></div><table><thead><tr>{''.join(f'<th>{html.escape(column)}</th>' for column in columns)}</tr></thead><tbody>{body}</tbody></table></body></html>""", encoding="utf-8")
+    destination.write_text(f"""<!doctype html><html><head><meta charset='utf-8'><title>FlowPilot vs AutoTuner</title><style>body{{font:14px system-ui;margin:36px;color:#172033}}.card{{background:#f4f7fb;padding:18px;border-radius:12px;margin-bottom:20px}}table{{border-collapse:collapse;width:100%}}th,td{{padding:10px;border-bottom:1px solid #dbe2ea;text-align:left}}th{{background:#f8fafc}}code{{color:#6246ea}}</style></head><body><h1>Default ORFS vs FlowPilot vs OpenROAD AutoTuner</h1><div class='card'>Design: <b>{html.escape(flowpilot_result.baseline.design)}</b> · Platform: <b>{html.escape(flowpilot_result.baseline.platform)}</b><br>FlowPilot budget: {len(flowpilot_result.experiments)} · AutoTuner budget: {autotuner_result.budget} · AutoTuner algorithm: {html.escape(autotuner_result.algorithm)} · Seed: {autotuner_result.seed}<br><small>Method-specific scalar scores are not compared because they encode different objective functions. The table compares canonical physical results. Power comparisons require identical OpenSTA activity assumptions.</small></div><table><thead><tr>{''.join(f'<th>{html.escape(column)}</th>' for column in columns)}</tr></thead><tbody>{body}</tbody></table></body></html>""", encoding="utf-8")
     return destination, csv_path

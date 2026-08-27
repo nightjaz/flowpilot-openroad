@@ -2,6 +2,14 @@
 
 All numbers below were parsed from preserved, real ORFS artifacts. They are not estimates or fabricated examples.
 
+## M14 final power analysis
+
+FlowPilot now parses the final OpenSTA `report_power` breakdown and stores every value in watts. Reparsed preserved artifacts show the default `gcd` run at 6.77 mW total (3.54 mW internal, 3.20 mW switching, 26.2 µW leakage) and the timing-selected FlowPilot run at 6.54 mW (3.44 mW internal, 3.08 mW switching, 25.0 µW leakage). Under the same ORFS activity assumptions, that is a 3.4% reduction in reported total power alongside the previously reported timing and area improvements. The imported counter reports 11.5 µW total.
+
+An end-to-end four-run `--objective power` validation reused the preserved `PLACE_DENSITY_LB_ADDON` sweep and selected the 0.1 configuration at 6.26 mW: 7.5% below baseline. Its WNS is -0.172 ns, 0.001 ns worse than baseline, while cell area falls from 970 to 906. FlowPilot retains both this point and the timing-selected 6.54 mW / -0.168 ns point on the PPA Pareto frontier instead of hiding the trade-off.
+
+These are post-route OpenSTA estimates, not measured silicon power. The comparison is meaningful because the paired runs use the same RTL, clock, Nangate45 libraries, voltage/corner setup, and ORFS activity assumptions. They do not establish workload-accurate power without realistic VCD/SAIF activity.
+
 ## M13 imported-RTL smoke test
 
 FlowPilot imported the checked-in eight-bit counter through `flowpilot.toml`, staged its RTL and generated constraint outside the ORFS checkout, and completed the pinned Docker flow from synthesis through detailed routing. Run `counter_nangate45_20260827_155949_b8358d` finished with WNS 0.00 ns, TNS 0.00 ns, 0 setup and hold violations, cell area 95, wirelength 367, 0 routing overflow, and 0 DRC violations. Wall time was 7 seconds on the commissioning host. This proves the external-project path works for a small standard-cell RTL design; it is not a claim that arbitrary SoCs require no design-specific setup.

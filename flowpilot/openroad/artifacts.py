@@ -12,6 +12,7 @@ PATTERNS = {
     "routing": ("**/*route*.rpt", "**/*drc*.rpt", "**/*route*.log"),
     "placement": ("**/*place*.rpt", "**/*place*.log"),
     "runtime": ("**/*runtime*.txt", "**/metrics*.json"),
+    "power": ("**/6_report.json", "**/*power*.rpt", "**/*power*.log"),
     "log": ("**/*.log",),
 }
 

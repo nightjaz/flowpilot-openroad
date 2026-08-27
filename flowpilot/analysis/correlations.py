@@ -25,7 +25,7 @@ def spearman(x: list[float], y: list[float]) -> float | None:
 
 def parameter_correlations(experiments: Iterable[Experiment], parameter: str) -> dict[str, float | None]:
     result = {}
-    for metric in ("wns", "tns", "standard_cell_area", "congestion", "runtime_sec"):
+    for metric in ("wns", "tns", "total_power_w", "standard_cell_area", "congestion", "runtime_sec"):
         pairs = [(float(e.parameters[parameter]), float(getattr(e.metrics, metric))) for e in experiments if parameter in e.parameters and isinstance(e.parameters[parameter], (int,float)) and getattr(e.metrics, metric) is not None]
         result[metric] = spearman([p[0] for p in pairs], [p[1] for p in pairs])
     return result

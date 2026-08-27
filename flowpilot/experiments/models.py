@@ -27,6 +27,10 @@ class Metrics:
     wirelength: float | None = None
     congestion: float | None = None
     drc_count: int | None = None
+    internal_power_w: float | None = None
+    switching_power_w: float | None = None
+    leakage_power_w: float | None = None
+    total_power_w: float | None = None
     runtime_sec: float | None = None
     cpu_sec: float | None = None
     peak_memory_mb: float | None = None
