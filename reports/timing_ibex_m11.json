@@ -1,0 +1,3514 @@
+{
+  "path_type": "max",
+  "source_reports": [
+    "/home/prajakta/OpenROAD-flow-scripts/flow/reports/nangate45/ibex/ibex_nangate45_20260826_073735_f9f53f/6_finish.rpt"
+  ],
+  "sampled_path_count": 4,
+  "worst_slack": 0.0,
+  "path_depths": [
+    36,
+    31,
+    2,
+    4
+  ],
+  "repeated_cells": [
+    {
+      "cell": "_14822_",
+      "path_count": 1
+    },
+    {
+      "cell": "_14824_",
+      "path_count": 1
+    },
+    {
+      "cell": "_14826_",
+      "path_count": 1
+    },
+    {
+      "cell": "_14827_",
+      "path_count": 1
+    },
+    {
+      "cell": "_14850_",
+      "path_count": 1
+    },
+    {
+      "cell": "_16185_",
+      "path_count": 1
+    },
+    {
+      "cell": "_16186_",
+      "path_count": 1
+    },
+    {
+      "cell": "_16187_",
+      "path_count": 1
+    },
+    {
+      "cell": "_16188_",
+      "path_count": 1
+    },
+    {
+      "cell": "_16206_",
+      "path_count": 1
+    }
+  ],
+  "high_fanout": [
+    {
+      "cell": "place2585",
+      "fanout": 171
+    },
+    {
+      "cell": "place2584",
+      "fanout": 87
+    },
+    {
+      "cell": "input155",
+      "fanout": 39
+    },
+    {
+      "cell": "place2539",
+      "fanout": 32
+    },
+    {
+      "cell": "place2502",
+      "fanout": 31
+    },
+    {
+      "cell": "wire2601",
+      "fanout": 31
+    },
+    {
+      "cell": "place1911",
+      "fanout": 20
+    },
+    {
+      "cell": "place2583",
+      "fanout": 20
+    },
+    {
+      "cell": "place2538",
+      "fanout": 17
+    },
+    {
+      "cell": "place2552",
+      "fanout": 10
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pin": "if_stage_i.instr_rdata_id_o[15]$_DFFE_PP_/Q",
+        "cell": "if_stage_i.instr_rdata_id_o[15]$_DFFE_PP_",
+        "cell_type": "DFF_X2",
+        "max_reported_fanout": 5,
+        "path_count": 1
+      },
+      {
+        "pin": "place2552/A",
+        "cell": "place2552",
+        "cell_type": "BUF_X16",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2552/Z",
+        "cell": "place2552",
+        "cell_type": "BUF_X16",
+        "max_reported_fanout": 10,
+        "path_count": 1
+      },
+      {
+        "pin": "place2539/A",
+        "cell": "place2539",
+        "cell_type": "BUF_X16",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2539/Z",
+        "cell": "place2539",
+        "cell_type": "BUF_X16",
+        "max_reported_fanout": 32,
+        "path_count": 1
+      },
+      {
+        "pin": "place2538/A",
+        "cell": "place2538",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2538/Z",
+        "cell": "place2538",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": 17,
+        "path_count": 1
+      },
+      {
+        "pin": "place2537/A",
+        "cell": "place2537",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2537/Z",
+        "cell": "place2537",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": 8,
+        "path_count": 1
+      },
+      {
+        "pin": "_16185_/S",
+        "cell": "_16185_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_16185_/Z",
+        "cell": "_16185_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_16186_/B",
+        "cell": "_16186_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_16186_/Z",
+        "cell": "_16186_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_16187_/B",
+        "cell": "_16187_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_16187_/Z",
+        "cell": "_16187_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_16188_/B",
+        "cell": "_16188_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_16188_/Z",
+        "cell": "_16188_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_16206_/A",
+        "cell": "_16206_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_16206_/Z",
+        "cell": "_16206_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "place2337/A",
+        "cell": "place2337",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2337/Z",
+        "cell": "place2337",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 4,
+        "path_count": 1
+      },
+      {
+        "pin": "_16207_/B",
+        "cell": "_16207_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_16207_/Z",
+        "cell": "_16207_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_16208_/B1",
+        "cell": "_16208_",
+        "cell_type": "AOI21_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_16208_/ZN",
+        "cell": "_16208_",
+        "cell_type": "AOI21_X2",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_19073_/B1",
+        "cell": "_19073_",
+        "cell_type": "AOI21_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19073_/ZN",
+        "cell": "_19073_",
+        "cell_type": "AOI21_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_26887_/A",
+        "cell": "_26887_",
+        "cell_type": "HA_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_26887_/S",
+        "cell": "_26887_",
+        "cell_type": "HA_X1",
+        "max_reported_fanout": 4,
+        "path_count": 1
+      },
+      {
+        "pin": "_17771_/A",
+        "cell": "_17771_",
+        "cell_type": "INV_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17771_/ZN",
+        "cell": "_17771_",
+        "cell_type": "INV_X1",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "_17775_/A2",
+        "cell": "_17775_",
+        "cell_type": "OR4_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17775_/ZN",
+        "cell": "_17775_",
+        "cell_type": "OR4_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_17777_/B",
+        "cell": "_17777_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17777_/ZN",
+        "cell": "_17777_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_19001_/A2",
+        "cell": "_19001_",
+        "cell_type": "NOR2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19001_/ZN",
+        "cell": "_19001_",
+        "cell_type": "NOR2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_19002_/B",
+        "cell": "_19002_",
+        "cell_type": "XNOR2_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19002_/ZN",
+        "cell": "_19002_",
+        "cell_type": "XNOR2_X2",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_19003_/A",
+        "cell": "_19003_",
+        "cell_type": "INV_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19003_/ZN",
+        "cell": "_19003_",
+        "cell_type": "INV_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_19468_/A2",
+        "cell": "_19468_",
+        "cell_type": "OR2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19468_/ZN",
+        "cell": "_19468_",
+        "cell_type": "OR2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_19479_/A3",
+        "cell": "_19479_",
+        "cell_type": "OR3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19479_/ZN",
+        "cell": "_19479_",
+        "cell_type": "OR3_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_19480_/A3",
+        "cell": "_19480_",
+        "cell_type": "NOR3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19480_/ZN",
+        "cell": "_19480_",
+        "cell_type": "NOR3_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_19482_/A3",
+        "cell": "_19482_",
+        "cell_type": "NAND4_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19482_/ZN",
+        "cell": "_19482_",
+        "cell_type": "NAND4_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_19483_/A4",
+        "cell": "_19483_",
+        "cell_type": "OR4_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19483_/ZN",
+        "cell": "_19483_",
+        "cell_type": "OR4_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_19484_/A4",
+        "cell": "_19484_",
+        "cell_type": "OR4_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19484_/ZN",
+        "cell": "_19484_",
+        "cell_type": "OR4_X4",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_19485_/A3",
+        "cell": "_19485_",
+        "cell_type": "OR3_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19485_/ZN",
+        "cell": "_19485_",
+        "cell_type": "OR3_X4",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "_19486_/B2",
+        "cell": "_19486_",
+        "cell_type": "AOI21_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19486_/ZN",
+        "cell": "_19486_",
+        "cell_type": "AOI21_X4",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "place1927/A",
+        "cell": "place1927",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place1927/Z",
+        "cell": "place1927",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": 5,
+        "path_count": 1
+      },
+      {
+        "pin": "_19488_/C1",
+        "cell": "_19488_",
+        "cell_type": "OAI211_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19488_/ZN",
+        "cell": "_19488_",
+        "cell_type": "OAI211_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_19489_/A2",
+        "cell": "_19489_",
+        "cell_type": "AND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_19489_/ZN",
+        "cell": "_19489_",
+        "cell_type": "AND2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "place1911/A",
+        "cell": "place1911",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place1911/Z",
+        "cell": "place1911",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": 20,
+        "path_count": 1
+      },
+      {
+        "pin": "_20718_/A1",
+        "cell": "_20718_",
+        "cell_type": "NOR3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_20718_/ZN",
+        "cell": "_20718_",
+        "cell_type": "NOR3_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_20745_/A",
+        "cell": "_20745_",
+        "cell_type": "AOI21_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_20745_/ZN",
+        "cell": "_20745_",
+        "cell_type": "AOI21_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "wire2601/A",
+        "cell": "wire2601",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "wire2601/Z",
+        "cell": "wire2601",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": 31,
+        "path_count": 1
+      },
+      {
+        "pin": "_21336_/B",
+        "cell": "_21336_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_21336_/Z",
+        "cell": "_21336_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "gen_regfile_ff.register_file_i.rf_reg[554]$_DFFE_PN0P_/D",
+        "cell": "gen_regfile_ff.register_file_i.rf_reg[554]$_DFFE_PN0P_",
+        "cell_type": "DFFR_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "if_stage_i.instr_rdata_id_o[20]$_DFFE_PP_/Q",
+        "cell": "if_stage_i.instr_rdata_id_o[20]$_DFFE_PP_",
+        "cell_type": "DFF_X2",
+        "max_reported_fanout": 5,
+        "path_count": 1
+      },
+      {
+        "pin": "rebuffer2622/A",
+        "cell": "rebuffer2622",
+        "cell_type": "BUF_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "rebuffer2622/Z",
+        "cell": "rebuffer2622",
+        "cell_type": "BUF_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "place2504/A",
+        "cell": "place2504",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2504/Z",
+        "cell": "place2504",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": 8,
+        "path_count": 1
+      },
+      {
+        "pin": "place2503/A",
+        "cell": "place2503",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2503/Z",
+        "cell": "place2503",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": 6,
+        "path_count": 1
+      },
+      {
+        "pin": "place2502/A",
+        "cell": "place2502",
+        "cell_type": "BUF_X16",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2502/Z",
+        "cell": "place2502",
+        "cell_type": "BUF_X16",
+        "max_reported_fanout": 31,
+        "path_count": 1
+      },
+      {
+        "pin": "_14822_/S",
+        "cell": "_14822_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_14822_/Z",
+        "cell": "_14822_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_14824_/B",
+        "cell": "_14824_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_14824_/Z",
+        "cell": "_14824_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_14826_/B",
+        "cell": "_14826_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_14826_/Z",
+        "cell": "_14826_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_14827_/B",
+        "cell": "_14827_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_14827_/Z",
+        "cell": "_14827_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_14850_/A",
+        "cell": "_14850_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_14850_/Z",
+        "cell": "_14850_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "place2297/A",
+        "cell": "place2297",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2297/Z",
+        "cell": "place2297",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 7,
+        "path_count": 1
+      },
+      {
+        "pin": "_18892_/B2",
+        "cell": "_18892_",
+        "cell_type": "OAI221_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18892_/ZN",
+        "cell": "_18892_",
+        "cell_type": "OAI221_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_18893_/B1",
+        "cell": "_18893_",
+        "cell_type": "AOI22_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18893_/ZN",
+        "cell": "_18893_",
+        "cell_type": "AOI22_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_18895_/A",
+        "cell": "_18895_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18895_/ZN",
+        "cell": "_18895_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_26878_/B",
+        "cell": "_26878_",
+        "cell_type": "HA_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_26878_/S",
+        "cell": "_26878_",
+        "cell_type": "HA_X1",
+        "max_reported_fanout": 4,
+        "path_count": 1
+      },
+      {
+        "pin": "_18254_/A2",
+        "cell": "_18254_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18254_/ZN",
+        "cell": "_18254_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": 4,
+        "path_count": 1
+      },
+      {
+        "pin": "_18255_/A3",
+        "cell": "_18255_",
+        "cell_type": "NOR3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18255_/ZN",
+        "cell": "_18255_",
+        "cell_type": "NOR3_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_18290_/A4",
+        "cell": "_18290_",
+        "cell_type": "NAND4_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18290_/ZN",
+        "cell": "_18290_",
+        "cell_type": "NAND4_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_18291_/B",
+        "cell": "_18291_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18291_/ZN",
+        "cell": "_18291_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_18299_/A",
+        "cell": "_18299_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18299_/ZN",
+        "cell": "_18299_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "place1998/A",
+        "cell": "place1998",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place1998/Z",
+        "cell": "place1998",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_18300_/C1",
+        "cell": "_18300_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18300_/ZN",
+        "cell": "_18300_",
+        "cell_type": "AOI211_X2",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_18353_/C1",
+        "cell": "_18353_",
+        "cell_type": "OAI221_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18353_/ZN",
+        "cell": "_18353_",
+        "cell_type": "OAI221_X1",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "_18354_/A2",
+        "cell": "_18354_",
+        "cell_type": "AND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18354_/ZN",
+        "cell": "_18354_",
+        "cell_type": "AND2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_18356_/B1",
+        "cell": "_18356_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18356_/ZN",
+        "cell": "_18356_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_18357_/A3",
+        "cell": "_18357_",
+        "cell_type": "NAND3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18357_/ZN",
+        "cell": "_18357_",
+        "cell_type": "NAND3_X1",
+        "max_reported_fanout": 4,
+        "path_count": 1
+      },
+      {
+        "pin": "_18361_/A1",
+        "cell": "_18361_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_18361_/ZN",
+        "cell": "_18361_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_26127_/A2",
+        "cell": "_26127_",
+        "cell_type": "NOR2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_26127_/ZN",
+        "cell": "_26127_",
+        "cell_type": "NOR2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_26131_/B1",
+        "cell": "_26131_",
+        "cell_type": "OAI221_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_26131_/ZN",
+        "cell": "_26131_",
+        "cell_type": "OAI221_X1",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "_26133_/A",
+        "cell": "_26133_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_26133_/ZN",
+        "cell": "_26133_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_26373_/B",
+        "cell": "_26373_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_26373_/Z",
+        "cell": "_26373_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "output248/A",
+        "cell": "output248",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "output248/Z",
+        "cell": "output248",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "instr_addr_o[31]",
+        "cell": "instr_addr_o[31]",
+        "cell_type": "out",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "core_clock_gate_i.en_latch$_DLATCH_N_/Q",
+        "cell": "core_clock_gate_i.en_latch$_DLATCH_N_",
+        "cell_type": "DLL_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_26153_/A1",
+        "cell": "_26153_",
+        "cell_type": "AND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "rst_ni",
+        "cell": "rst_ni",
+        "cell_type": "in",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "input155/A",
+        "cell": "input155",
+        "cell_type": "CLKBUF_X3",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "input155/Z",
+        "cell": "input155",
+        "cell_type": "CLKBUF_X3",
+        "max_reported_fanout": 39,
+        "path_count": 1
+      },
+      {
+        "pin": "place2585/A",
+        "cell": "place2585",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2585/Z",
+        "cell": "place2585",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": 171,
+        "path_count": 1
+      },
+      {
+        "pin": "place2584/A",
+        "cell": "place2584",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2584/Z",
+        "cell": "place2584",
+        "cell_type": "BUF_X4",
+        "max_reported_fanout": 87,
+        "path_count": 1
+      },
+      {
+        "pin": "place2583/A",
+        "cell": "place2583",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place2583/Z",
+        "cell": "place2583",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 20,
+        "path_count": 1
+      },
+      {
+        "pin": "gen_regfile_ff.register_file_i.rf_reg[278]$_DFFE_PN0P_/RN",
+        "cell": "gen_regfile_ff.register_file_i.rf_reg[278]$_DFFE_PN0P_",
+        "cell_type": "DFFR_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      }
+    ],
+    "edges": [
+      {
+        "source": "if_stage_i.instr_rdata_id_o[15]$_DFFE_PP_/Q",
+        "target": "place2552/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2552/A",
+        "target": "place2552/Z",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2552/Z",
+        "target": "place2539/A",
+        "delay": 0.01,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2539/A",
+        "target": "place2539/Z",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2539/Z",
+        "target": "place2538/A",
+        "delay": 0.01,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2538/A",
+        "target": "place2538/Z",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2538/Z",
+        "target": "place2537/A",
+        "delay": 0.01,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2537/A",
+        "target": "place2537/Z",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2537/Z",
+        "target": "_16185_/S",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16185_/S",
+        "target": "_16185_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16185_/Z",
+        "target": "_16186_/B",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16186_/B",
+        "target": "_16186_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16186_/Z",
+        "target": "_16187_/B",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16187_/B",
+        "target": "_16187_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16187_/Z",
+        "target": "_16188_/B",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16188_/B",
+        "target": "_16188_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16188_/Z",
+        "target": "_16206_/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16206_/A",
+        "target": "_16206_/Z",
+        "delay": 0.09,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16206_/Z",
+        "target": "place2337/A",
+        "delay": 0.01,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2337/A",
+        "target": "place2337/Z",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place2337/Z",
+        "target": "_16207_/B",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16207_/B",
+        "target": "_16207_/Z",
+        "delay": 0.07,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16207_/Z",
+        "target": "_16208_/B1",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16208_/B1",
+        "target": "_16208_/ZN",
+        "delay": 0.05,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_16208_/ZN",
+        "target": "_19073_/B1",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19073_/B1",
+        "target": "_19073_/ZN",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19073_/ZN",
+        "target": "_26887_/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_26887_/A",
+        "target": "_26887_/S",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_26887_/S",
+        "target": "_17771_/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_17771_/A",
+        "target": "_17771_/ZN",
+        "delay": 0.02,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_17771_/ZN",
+        "target": "_17775_/A2",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_17775_/A2",
+        "target": "_17775_/ZN",
+        "delay": 0.11,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_17775_/ZN",
+        "target": "_17777_/B",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_17777_/B",
+        "target": "_17777_/ZN",
+        "delay": 0.07,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_17777_/ZN",
+        "target": "_19001_/A2",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19001_/A2",
+        "target": "_19001_/ZN",
+        "delay": 0.02,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19001_/ZN",
+        "target": "_19002_/B",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19002_/B",
+        "target": "_19002_/ZN",
+        "delay": 0.04,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19002_/ZN",
+        "target": "_19003_/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19003_/A",
+        "target": "_19003_/ZN",
+        "delay": 0.01,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19003_/ZN",
+        "target": "_19468_/A2",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19468_/A2",
+        "target": "_19468_/ZN",
+        "delay": 0.05,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19468_/ZN",
+        "target": "_19479_/A3",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19479_/A3",
+        "target": "_19479_/ZN",
+        "delay": 0.08,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19479_/ZN",
+        "target": "_19480_/A3",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19480_/A3",
+        "target": "_19480_/ZN",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19480_/ZN",
+        "target": "_19482_/A3",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19482_/A3",
+        "target": "_19482_/ZN",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19482_/ZN",
+        "target": "_19483_/A4",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19483_/A4",
+        "target": "_19483_/ZN",
+        "delay": 0.11,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19483_/ZN",
+        "target": "_19484_/A4",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19484_/A4",
+        "target": "_19484_/ZN",
+        "delay": 0.11,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19484_/ZN",
+        "target": "_19485_/A3",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19485_/A3",
+        "target": "_19485_/ZN",
+        "delay": 0.08,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19485_/ZN",
+        "target": "_19486_/B2",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19486_/B2",
+        "target": "_19486_/ZN",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19486_/ZN",
+        "target": "place1927/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place1927/A",
+        "target": "place1927/Z",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place1927/Z",
+        "target": "_19488_/C1",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19488_/C1",
+        "target": "_19488_/ZN",
+        "delay": 0.02,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19488_/ZN",
+        "target": "_19489_/A2",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19489_/A2",
+        "target": "_19489_/ZN",
+        "delay": 0.05,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_19489_/ZN",
+        "target": "place1911/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place1911/A",
+        "target": "place1911/Z",
+        "delay": 0.03,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "place1911/Z",
+        "target": "_20718_/A1",
+        "delay": 0.01,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_20718_/A1",
+        "target": "_20718_/ZN",
+        "delay": 0.08,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_20718_/ZN",
+        "target": "_20745_/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_20745_/A",
+        "target": "_20745_/ZN",
+        "delay": 0.02,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_20745_/ZN",
+        "target": "wire2601/A",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "wire2601/A",
+        "target": "wire2601/Z",
+        "delay": 0.04,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "wire2601/Z",
+        "target": "_21336_/B",
+        "delay": 0.02,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_21336_/B",
+        "target": "_21336_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "_21336_/Z",
+        "target": "gen_regfile_ff.register_file_i.rf_reg[554]$_DFFE_PN0P_/D",
+        "delay": 0.0,
+        "worst_slack": 0.0,
+        "path_count": 1
+      },
+      {
+        "source": "if_stage_i.instr_rdata_id_o[20]$_DFFE_PP_/Q",
+        "target": "rebuffer2622/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "rebuffer2622/A",
+        "target": "rebuffer2622/Z",
+        "delay": 0.03,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "rebuffer2622/Z",
+        "target": "place2504/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2504/A",
+        "target": "place2504/Z",
+        "delay": 0.03,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2504/Z",
+        "target": "place2503/A",
+        "delay": 0.01,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2503/A",
+        "target": "place2503/Z",
+        "delay": 0.03,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2503/Z",
+        "target": "place2502/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2502/A",
+        "target": "place2502/Z",
+        "delay": 0.03,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2502/Z",
+        "target": "_14822_/S",
+        "delay": 0.01,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14822_/S",
+        "target": "_14822_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14822_/Z",
+        "target": "_14824_/B",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14824_/B",
+        "target": "_14824_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14824_/Z",
+        "target": "_14826_/B",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14826_/B",
+        "target": "_14826_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14826_/Z",
+        "target": "_14827_/B",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14827_/B",
+        "target": "_14827_/Z",
+        "delay": 0.06,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14827_/Z",
+        "target": "_14850_/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14850_/A",
+        "target": "_14850_/Z",
+        "delay": 0.07,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_14850_/Z",
+        "target": "place2297/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2297/A",
+        "target": "place2297/Z",
+        "delay": 0.06,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place2297/Z",
+        "target": "_18892_/B2",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18892_/B2",
+        "target": "_18892_/ZN",
+        "delay": 0.08,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18892_/ZN",
+        "target": "_18893_/B1",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18893_/B1",
+        "target": "_18893_/ZN",
+        "delay": 0.03,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18893_/ZN",
+        "target": "_18895_/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18895_/A",
+        "target": "_18895_/ZN",
+        "delay": 0.04,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18895_/ZN",
+        "target": "_26878_/B",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26878_/B",
+        "target": "_26878_/S",
+        "delay": 0.08,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26878_/S",
+        "target": "_18254_/A2",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18254_/A2",
+        "target": "_18254_/ZN",
+        "delay": 0.04,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18254_/ZN",
+        "target": "_18255_/A3",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18255_/A3",
+        "target": "_18255_/ZN",
+        "delay": 0.07,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18255_/ZN",
+        "target": "_18290_/A4",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18290_/A4",
+        "target": "_18290_/ZN",
+        "delay": 0.04,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18290_/ZN",
+        "target": "_18291_/B",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18291_/B",
+        "target": "_18291_/ZN",
+        "delay": 0.07,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18291_/ZN",
+        "target": "_18299_/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18299_/A",
+        "target": "_18299_/ZN",
+        "delay": 0.02,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18299_/ZN",
+        "target": "place1998/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place1998/A",
+        "target": "place1998/Z",
+        "delay": 0.04,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "place1998/Z",
+        "target": "_18300_/C1",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18300_/C1",
+        "target": "_18300_/ZN",
+        "delay": 0.04,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18300_/ZN",
+        "target": "_18353_/C1",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18353_/C1",
+        "target": "_18353_/ZN",
+        "delay": 0.05,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18353_/ZN",
+        "target": "_18354_/A2",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18354_/A2",
+        "target": "_18354_/ZN",
+        "delay": 0.05,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18354_/ZN",
+        "target": "_18356_/B1",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18356_/B1",
+        "target": "_18356_/ZN",
+        "delay": 0.03,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18356_/ZN",
+        "target": "_18357_/A3",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18357_/A3",
+        "target": "_18357_/ZN",
+        "delay": 0.04,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18357_/ZN",
+        "target": "_18361_/A1",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18361_/A1",
+        "target": "_18361_/ZN",
+        "delay": 0.06,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_18361_/ZN",
+        "target": "_26127_/A2",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26127_/A2",
+        "target": "_26127_/ZN",
+        "delay": 0.02,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26127_/ZN",
+        "target": "_26131_/B1",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26131_/B1",
+        "target": "_26131_/ZN",
+        "delay": 0.1,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26131_/ZN",
+        "target": "_26133_/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26133_/A",
+        "target": "_26133_/ZN",
+        "delay": 0.04,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26133_/ZN",
+        "target": "_26373_/B",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26373_/B",
+        "target": "_26373_/Z",
+        "delay": 0.07,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "_26373_/Z",
+        "target": "output248/A",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "output248/A",
+        "target": "output248/Z",
+        "delay": 0.03,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "output248/Z",
+        "target": "instr_addr_o[31]",
+        "delay": 0.0,
+        "worst_slack": 0.03,
+        "path_count": 1
+      },
+      {
+        "source": "core_clock_gate_i.en_latch$_DLATCH_N_/Q",
+        "target": "_26153_/A1",
+        "delay": 0.0,
+        "worst_slack": 0.75,
+        "path_count": 1
+      },
+      {
+        "source": "rst_ni",
+        "target": "input155/A",
+        "delay": 0.0,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "input155/A",
+        "target": "input155/Z",
+        "delay": 0.08,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "input155/Z",
+        "target": "place2585/A",
+        "delay": 0.06,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "place2585/A",
+        "target": "place2585/Z",
+        "delay": 0.06,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "place2585/Z",
+        "target": "place2584/A",
+        "delay": 0.11,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "place2584/A",
+        "target": "place2584/Z",
+        "delay": 0.13,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "place2584/Z",
+        "target": "place2583/A",
+        "delay": 0.02,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "place2583/A",
+        "target": "place2583/Z",
+        "delay": 0.13,
+        "worst_slack": 1.2,
+        "path_count": 1
+      },
+      {
+        "source": "place2583/Z",
+        "target": "gen_regfile_ff.register_file_i.rf_reg[278]$_DFFE_PN0P_/RN",
+        "delay": 0.0,
+        "worst_slack": 1.2,
+        "path_count": 1
+      }
+    ]
+  },
+  "paths": [
+    {
+      "startpoint": "if_stage_i.instr_rdata_id_o[15]$_DFFE_PP_",
+      "endpoint": "gen_regfile_ff.register_file_i.rf_reg[554]$_DFFE_PN0P_",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": 0.0,
+      "arrival_time": -2.44,
+      "required_time": 2.44,
+      "points": [
+        {
+          "pin": "if_stage_i.instr_rdata_id_o[15]$_DFFE_PP_/Q",
+          "cell": "if_stage_i.instr_rdata_id_o[15]$_DFFE_PP_",
+          "cell_type": "DFF_X2",
+          "incremental_delay": 0.15,
+          "arrival": 0.43,
+          "fanout": 5
+        },
+        {
+          "pin": "place2552/A",
+          "cell": "place2552",
+          "cell_type": "BUF_X16",
+          "incremental_delay": 0.0,
+          "arrival": 0.44,
+          "fanout": null
+        },
+        {
+          "pin": "place2552/Z",
+          "cell": "place2552",
+          "cell_type": "BUF_X16",
+          "incremental_delay": 0.03,
+          "arrival": 0.47,
+          "fanout": 10
+        },
+        {
+          "pin": "place2539/A",
+          "cell": "place2539",
+          "cell_type": "BUF_X16",
+          "incremental_delay": 0.01,
+          "arrival": 0.48,
+          "fanout": null
+        },
+        {
+          "pin": "place2539/Z",
+          "cell": "place2539",
+          "cell_type": "BUF_X16",
+          "incremental_delay": 0.03,
+          "arrival": 0.5,
+          "fanout": 32
+        },
+        {
+          "pin": "place2538/A",
+          "cell": "place2538",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.01,
+          "arrival": 0.52,
+          "fanout": null
+        },
+        {
+          "pin": "place2538/Z",
+          "cell": "place2538",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.03,
+          "arrival": 0.55,
+          "fanout": 17
+        },
+        {
+          "pin": "place2537/A",
+          "cell": "place2537",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.01,
+          "arrival": 0.55,
+          "fanout": null
+        },
+        {
+          "pin": "place2537/Z",
+          "cell": "place2537",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.03,
+          "arrival": 0.58,
+          "fanout": 8
+        },
+        {
+          "pin": "_16185_/S",
+          "cell": "_16185_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.58,
+          "fanout": null
+        },
+        {
+          "pin": "_16185_/Z",
+          "cell": "_16185_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.64,
+          "fanout": 1
+        },
+        {
+          "pin": "_16186_/B",
+          "cell": "_16186_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.64,
+          "fanout": null
+        },
+        {
+          "pin": "_16186_/Z",
+          "cell": "_16186_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.7,
+          "fanout": 1
+        },
+        {
+          "pin": "_16187_/B",
+          "cell": "_16187_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.7,
+          "fanout": null
+        },
+        {
+          "pin": "_16187_/Z",
+          "cell": "_16187_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.76,
+          "fanout": 1
+        },
+        {
+          "pin": "_16188_/B",
+          "cell": "_16188_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.76,
+          "fanout": null
+        },
+        {
+          "pin": "_16188_/Z",
+          "cell": "_16188_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.82,
+          "fanout": 1
+        },
+        {
+          "pin": "_16206_/A",
+          "cell": "_16206_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.82,
+          "fanout": null
+        },
+        {
+          "pin": "_16206_/Z",
+          "cell": "_16206_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.09,
+          "arrival": 0.91,
+          "fanout": 2
+        },
+        {
+          "pin": "place2337/A",
+          "cell": "place2337",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.01,
+          "arrival": 0.92,
+          "fanout": null
+        },
+        {
+          "pin": "place2337/Z",
+          "cell": "place2337",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.98,
+          "fanout": 4
+        },
+        {
+          "pin": "_16207_/B",
+          "cell": "_16207_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.98,
+          "fanout": null
+        },
+        {
+          "pin": "_16207_/Z",
+          "cell": "_16207_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.07,
+          "arrival": 1.06,
+          "fanout": 2
+        },
+        {
+          "pin": "_16208_/B1",
+          "cell": "_16208_",
+          "cell_type": "AOI21_X2",
+          "incremental_delay": 0.0,
+          "arrival": 1.06,
+          "fanout": null
+        },
+        {
+          "pin": "_16208_/ZN",
+          "cell": "_16208_",
+          "cell_type": "AOI21_X2",
+          "incremental_delay": 0.05,
+          "arrival": 1.1,
+          "fanout": 2
+        },
+        {
+          "pin": "_19073_/B1",
+          "cell": "_19073_",
+          "cell_type": "AOI21_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.11,
+          "fanout": null
+        },
+        {
+          "pin": "_19073_/ZN",
+          "cell": "_19073_",
+          "cell_type": "AOI21_X1",
+          "incremental_delay": 0.03,
+          "arrival": 1.14,
+          "fanout": 1
+        },
+        {
+          "pin": "_26887_/A",
+          "cell": "_26887_",
+          "cell_type": "HA_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.14,
+          "fanout": null
+        },
+        {
+          "pin": "_26887_/S",
+          "cell": "_26887_",
+          "cell_type": "HA_X1",
+          "incremental_delay": 0.06,
+          "arrival": 1.2,
+          "fanout": 4
+        },
+        {
+          "pin": "_17771_/A",
+          "cell": "_17771_",
+          "cell_type": "INV_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.2,
+          "fanout": null
+        },
+        {
+          "pin": "_17771_/ZN",
+          "cell": "_17771_",
+          "cell_type": "INV_X1",
+          "incremental_delay": 0.02,
+          "arrival": 1.22,
+          "fanout": 3
+        },
+        {
+          "pin": "_17775_/A2",
+          "cell": "_17775_",
+          "cell_type": "OR4_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.22,
+          "fanout": null
+        },
+        {
+          "pin": "_17775_/ZN",
+          "cell": "_17775_",
+          "cell_type": "OR4_X1",
+          "incremental_delay": 0.11,
+          "arrival": 1.33,
+          "fanout": 1
+        },
+        {
+          "pin": "_17777_/B",
+          "cell": "_17777_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.0,
+          "arrival": 1.33,
+          "fanout": null
+        },
+        {
+          "pin": "_17777_/ZN",
+          "cell": "_17777_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.07,
+          "arrival": 1.4,
+          "fanout": 2
+        },
+        {
+          "pin": "_19001_/A2",
+          "cell": "_19001_",
+          "cell_type": "NOR2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.4,
+          "fanout": null
+        },
+        {
+          "pin": "_19001_/ZN",
+          "cell": "_19001_",
+          "cell_type": "NOR2_X1",
+          "incremental_delay": 0.02,
+          "arrival": 1.42,
+          "fanout": 1
+        },
+        {
+          "pin": "_19002_/B",
+          "cell": "_19002_",
+          "cell_type": "XNOR2_X2",
+          "incremental_delay": 0.0,
+          "arrival": 1.42,
+          "fanout": null
+        },
+        {
+          "pin": "_19002_/ZN",
+          "cell": "_19002_",
+          "cell_type": "XNOR2_X2",
+          "incremental_delay": 0.04,
+          "arrival": 1.47,
+          "fanout": 2
+        },
+        {
+          "pin": "_19003_/A",
+          "cell": "_19003_",
+          "cell_type": "INV_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.47,
+          "fanout": null
+        },
+        {
+          "pin": "_19003_/ZN",
+          "cell": "_19003_",
+          "cell_type": "INV_X1",
+          "incremental_delay": 0.01,
+          "arrival": 1.48,
+          "fanout": 2
+        },
+        {
+          "pin": "_19468_/A2",
+          "cell": "_19468_",
+          "cell_type": "OR2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.48,
+          "fanout": null
+        },
+        {
+          "pin": "_19468_/ZN",
+          "cell": "_19468_",
+          "cell_type": "OR2_X1",
+          "incremental_delay": 0.05,
+          "arrival": 1.53,
+          "fanout": 2
+        },
+        {
+          "pin": "_19479_/A3",
+          "cell": "_19479_",
+          "cell_type": "OR3_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.53,
+          "fanout": null
+        },
+        {
+          "pin": "_19479_/ZN",
+          "cell": "_19479_",
+          "cell_type": "OR3_X1",
+          "incremental_delay": 0.08,
+          "arrival": 1.61,
+          "fanout": 1
+        },
+        {
+          "pin": "_19480_/A3",
+          "cell": "_19480_",
+          "cell_type": "NOR3_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.61,
+          "fanout": null
+        },
+        {
+          "pin": "_19480_/ZN",
+          "cell": "_19480_",
+          "cell_type": "NOR3_X1",
+          "incremental_delay": 0.06,
+          "arrival": 1.67,
+          "fanout": 1
+        },
+        {
+          "pin": "_19482_/A3",
+          "cell": "_19482_",
+          "cell_type": "NAND4_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.67,
+          "fanout": null
+        },
+        {
+          "pin": "_19482_/ZN",
+          "cell": "_19482_",
+          "cell_type": "NAND4_X1",
+          "incremental_delay": 0.03,
+          "arrival": 1.7,
+          "fanout": 1
+        },
+        {
+          "pin": "_19483_/A4",
+          "cell": "_19483_",
+          "cell_type": "OR4_X2",
+          "incremental_delay": 0.0,
+          "arrival": 1.7,
+          "fanout": null
+        },
+        {
+          "pin": "_19483_/ZN",
+          "cell": "_19483_",
+          "cell_type": "OR4_X2",
+          "incremental_delay": 0.11,
+          "arrival": 1.82,
+          "fanout": 1
+        },
+        {
+          "pin": "_19484_/A4",
+          "cell": "_19484_",
+          "cell_type": "OR4_X4",
+          "incremental_delay": 0.0,
+          "arrival": 1.82,
+          "fanout": null
+        },
+        {
+          "pin": "_19484_/ZN",
+          "cell": "_19484_",
+          "cell_type": "OR4_X4",
+          "incremental_delay": 0.11,
+          "arrival": 1.93,
+          "fanout": 2
+        },
+        {
+          "pin": "_19485_/A3",
+          "cell": "_19485_",
+          "cell_type": "OR3_X4",
+          "incremental_delay": 0.0,
+          "arrival": 1.93,
+          "fanout": null
+        },
+        {
+          "pin": "_19485_/ZN",
+          "cell": "_19485_",
+          "cell_type": "OR3_X4",
+          "incremental_delay": 0.08,
+          "arrival": 2.01,
+          "fanout": 3
+        },
+        {
+          "pin": "_19486_/B2",
+          "cell": "_19486_",
+          "cell_type": "AOI21_X4",
+          "incremental_delay": 0.0,
+          "arrival": 2.01,
+          "fanout": null
+        },
+        {
+          "pin": "_19486_/ZN",
+          "cell": "_19486_",
+          "cell_type": "AOI21_X4",
+          "incremental_delay": 0.06,
+          "arrival": 2.07,
+          "fanout": 3
+        },
+        {
+          "pin": "place1927/A",
+          "cell": "place1927",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.0,
+          "arrival": 2.07,
+          "fanout": null
+        },
+        {
+          "pin": "place1927/Z",
+          "cell": "place1927",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.03,
+          "arrival": 2.1,
+          "fanout": 5
+        },
+        {
+          "pin": "_19488_/C1",
+          "cell": "_19488_",
+          "cell_type": "OAI211_X2",
+          "incremental_delay": 0.0,
+          "arrival": 2.1,
+          "fanout": null
+        },
+        {
+          "pin": "_19488_/ZN",
+          "cell": "_19488_",
+          "cell_type": "OAI211_X2",
+          "incremental_delay": 0.02,
+          "arrival": 2.12,
+          "fanout": 1
+        },
+        {
+          "pin": "_19489_/A2",
+          "cell": "_19489_",
+          "cell_type": "AND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 2.13,
+          "fanout": null
+        },
+        {
+          "pin": "_19489_/ZN",
+          "cell": "_19489_",
+          "cell_type": "AND2_X1",
+          "incremental_delay": 0.05,
+          "arrival": 2.17,
+          "fanout": 2
+        },
+        {
+          "pin": "place1911/A",
+          "cell": "place1911",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.0,
+          "arrival": 2.17,
+          "fanout": null
+        },
+        {
+          "pin": "place1911/Z",
+          "cell": "place1911",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.03,
+          "arrival": 2.2,
+          "fanout": 20
+        },
+        {
+          "pin": "_20718_/A1",
+          "cell": "_20718_",
+          "cell_type": "NOR3_X1",
+          "incremental_delay": 0.01,
+          "arrival": 2.21,
+          "fanout": null
+        },
+        {
+          "pin": "_20718_/ZN",
+          "cell": "_20718_",
+          "cell_type": "NOR3_X1",
+          "incremental_delay": 0.08,
+          "arrival": 2.29,
+          "fanout": 1
+        },
+        {
+          "pin": "_20745_/A",
+          "cell": "_20745_",
+          "cell_type": "AOI21_X2",
+          "incremental_delay": 0.0,
+          "arrival": 2.3,
+          "fanout": null
+        },
+        {
+          "pin": "_20745_/ZN",
+          "cell": "_20745_",
+          "cell_type": "AOI21_X2",
+          "incremental_delay": 0.02,
+          "arrival": 2.32,
+          "fanout": 1
+        },
+        {
+          "pin": "wire2601/A",
+          "cell": "wire2601",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.0,
+          "arrival": 2.32,
+          "fanout": null
+        },
+        {
+          "pin": "wire2601/Z",
+          "cell": "wire2601",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.04,
+          "arrival": 2.36,
+          "fanout": 31
+        },
+        {
+          "pin": "_21336_/B",
+          "cell": "_21336_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.02,
+          "arrival": 2.38,
+          "fanout": null
+        },
+        {
+          "pin": "_21336_/Z",
+          "cell": "_21336_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 2.44,
+          "fanout": 1
+        },
+        {
+          "pin": "gen_regfile_ff.register_file_i.rf_reg[554]$_DFFE_PN0P_/D",
+          "cell": "gen_regfile_ff.register_file_i.rf_reg[554]$_DFFE_PN0P_",
+          "cell_type": "DFFR_X1",
+          "incremental_delay": 0.0,
+          "arrival": 2.44,
+          "fanout": null
+        }
+      ],
+      "depth": 36,
+      "cells": [
+        "if_stage_i.instr_rdata_id_o[15]$_DFFE_PP_",
+        "place2552",
+        "place2539",
+        "place2538",
+        "place2537",
+        "_16185_",
+        "_16186_",
+        "_16187_",
+        "_16188_",
+        "_16206_",
+        "place2337",
+        "_16207_",
+        "_16208_",
+        "_19073_",
+        "_26887_",
+        "_17771_",
+        "_17775_",
+        "_17777_",
+        "_19001_",
+        "_19002_",
+        "_19003_",
+        "_19468_",
+        "_19479_",
+        "_19480_",
+        "_19482_",
+        "_19483_",
+        "_19484_",
+        "_19485_",
+        "_19486_",
+        "place1927",
+        "_19488_",
+        "_19489_",
+        "place1911",
+        "_20718_",
+        "_20745_",
+        "wire2601",
+        "_21336_",
+        "gen_regfile_ff.register_file_i.rf_reg[554]$_DFFE_PN0P_"
+      ]
+    },
+    {
+      "startpoint": "if_stage_i.instr_rdata_id_o[20]$_DFFE_PP_",
+      "endpoint": "instr_addr_o[31]",
+      "path_group": "vclk_core_clock",
+      "path_type": "max",
+      "slack": 0.03,
+      "arrival_time": -2.01,
+      "required_time": 2.05,
+      "points": [
+        {
+          "pin": "if_stage_i.instr_rdata_id_o[20]$_DFFE_PP_/Q",
+          "cell": "if_stage_i.instr_rdata_id_o[20]$_DFFE_PP_",
+          "cell_type": "DFF_X2",
+          "incremental_delay": 0.14,
+          "arrival": 0.44,
+          "fanout": 5
+        },
+        {
+          "pin": "rebuffer2622/A",
+          "cell": "rebuffer2622",
+          "cell_type": "BUF_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.44,
+          "fanout": null
+        },
+        {
+          "pin": "rebuffer2622/Z",
+          "cell": "rebuffer2622",
+          "cell_type": "BUF_X2",
+          "incremental_delay": 0.03,
+          "arrival": 0.48,
+          "fanout": 1
+        },
+        {
+          "pin": "place2504/A",
+          "cell": "place2504",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.0,
+          "arrival": 0.48,
+          "fanout": null
+        },
+        {
+          "pin": "place2504/Z",
+          "cell": "place2504",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.03,
+          "arrival": 0.5,
+          "fanout": 8
+        },
+        {
+          "pin": "place2503/A",
+          "cell": "place2503",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.01,
+          "arrival": 0.51,
+          "fanout": null
+        },
+        {
+          "pin": "place2503/Z",
+          "cell": "place2503",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.03,
+          "arrival": 0.54,
+          "fanout": 6
+        },
+        {
+          "pin": "place2502/A",
+          "cell": "place2502",
+          "cell_type": "BUF_X16",
+          "incremental_delay": 0.0,
+          "arrival": 0.55,
+          "fanout": null
+        },
+        {
+          "pin": "place2502/Z",
+          "cell": "place2502",
+          "cell_type": "BUF_X16",
+          "incremental_delay": 0.03,
+          "arrival": 0.58,
+          "fanout": 31
+        },
+        {
+          "pin": "_14822_/S",
+          "cell": "_14822_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.01,
+          "arrival": 0.58,
+          "fanout": null
+        },
+        {
+          "pin": "_14822_/Z",
+          "cell": "_14822_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.64,
+          "fanout": 1
+        },
+        {
+          "pin": "_14824_/B",
+          "cell": "_14824_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.64,
+          "fanout": null
+        },
+        {
+          "pin": "_14824_/Z",
+          "cell": "_14824_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.7,
+          "fanout": 1
+        },
+        {
+          "pin": "_14826_/B",
+          "cell": "_14826_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.7,
+          "fanout": null
+        },
+        {
+          "pin": "_14826_/Z",
+          "cell": "_14826_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.76,
+          "fanout": 1
+        },
+        {
+          "pin": "_14827_/B",
+          "cell": "_14827_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.76,
+          "fanout": null
+        },
+        {
+          "pin": "_14827_/Z",
+          "cell": "_14827_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.82,
+          "fanout": 1
+        },
+        {
+          "pin": "_14850_/A",
+          "cell": "_14850_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.82,
+          "fanout": null
+        },
+        {
+          "pin": "_14850_/Z",
+          "cell": "_14850_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.07,
+          "arrival": 0.9,
+          "fanout": 2
+        },
+        {
+          "pin": "place2297/A",
+          "cell": "place2297",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.9,
+          "fanout": null
+        },
+        {
+          "pin": "place2297/Z",
+          "cell": "place2297",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.96,
+          "fanout": 7
+        },
+        {
+          "pin": "_18892_/B2",
+          "cell": "_18892_",
+          "cell_type": "OAI221_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.96,
+          "fanout": null
+        },
+        {
+          "pin": "_18892_/ZN",
+          "cell": "_18892_",
+          "cell_type": "OAI221_X1",
+          "incremental_delay": 0.08,
+          "arrival": 1.04,
+          "fanout": 1
+        },
+        {
+          "pin": "_18893_/B1",
+          "cell": "_18893_",
+          "cell_type": "AOI22_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.04,
+          "fanout": null
+        },
+        {
+          "pin": "_18893_/ZN",
+          "cell": "_18893_",
+          "cell_type": "AOI22_X1",
+          "incremental_delay": 0.03,
+          "arrival": 1.07,
+          "fanout": 1
+        },
+        {
+          "pin": "_18895_/A",
+          "cell": "_18895_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.07,
+          "fanout": null
+        },
+        {
+          "pin": "_18895_/ZN",
+          "cell": "_18895_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.04,
+          "arrival": 1.11,
+          "fanout": 1
+        },
+        {
+          "pin": "_26878_/B",
+          "cell": "_26878_",
+          "cell_type": "HA_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.11,
+          "fanout": null
+        },
+        {
+          "pin": "_26878_/S",
+          "cell": "_26878_",
+          "cell_type": "HA_X1",
+          "incremental_delay": 0.08,
+          "arrival": 1.2,
+          "fanout": 4
+        },
+        {
+          "pin": "_18254_/A2",
+          "cell": "_18254_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.2,
+          "fanout": null
+        },
+        {
+          "pin": "_18254_/ZN",
+          "cell": "_18254_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.04,
+          "arrival": 1.24,
+          "fanout": 4
+        },
+        {
+          "pin": "_18255_/A3",
+          "cell": "_18255_",
+          "cell_type": "NOR3_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.24,
+          "fanout": null
+        },
+        {
+          "pin": "_18255_/ZN",
+          "cell": "_18255_",
+          "cell_type": "NOR3_X1",
+          "incremental_delay": 0.07,
+          "arrival": 1.31,
+          "fanout": 2
+        },
+        {
+          "pin": "_18290_/A4",
+          "cell": "_18290_",
+          "cell_type": "NAND4_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.31,
+          "fanout": null
+        },
+        {
+          "pin": "_18290_/ZN",
+          "cell": "_18290_",
+          "cell_type": "NAND4_X1",
+          "incremental_delay": 0.04,
+          "arrival": 1.35,
+          "fanout": 1
+        },
+        {
+          "pin": "_18291_/B",
+          "cell": "_18291_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.0,
+          "arrival": 1.35,
+          "fanout": null
+        },
+        {
+          "pin": "_18291_/ZN",
+          "cell": "_18291_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.07,
+          "arrival": 1.42,
+          "fanout": 1
+        },
+        {
+          "pin": "_18299_/A",
+          "cell": "_18299_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.0,
+          "arrival": 1.42,
+          "fanout": null
+        },
+        {
+          "pin": "_18299_/ZN",
+          "cell": "_18299_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.02,
+          "arrival": 1.45,
+          "fanout": 2
+        },
+        {
+          "pin": "place1998/A",
+          "cell": "place1998",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.45,
+          "fanout": null
+        },
+        {
+          "pin": "place1998/Z",
+          "cell": "place1998",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.04,
+          "arrival": 1.48,
+          "fanout": 2
+        },
+        {
+          "pin": "_18300_/C1",
+          "cell": "_18300_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.0,
+          "arrival": 1.48,
+          "fanout": null
+        },
+        {
+          "pin": "_18300_/ZN",
+          "cell": "_18300_",
+          "cell_type": "AOI211_X2",
+          "incremental_delay": 0.04,
+          "arrival": 1.53,
+          "fanout": 2
+        },
+        {
+          "pin": "_18353_/C1",
+          "cell": "_18353_",
+          "cell_type": "OAI221_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.53,
+          "fanout": null
+        },
+        {
+          "pin": "_18353_/ZN",
+          "cell": "_18353_",
+          "cell_type": "OAI221_X1",
+          "incremental_delay": 0.05,
+          "arrival": 1.57,
+          "fanout": 3
+        },
+        {
+          "pin": "_18354_/A2",
+          "cell": "_18354_",
+          "cell_type": "AND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.57,
+          "fanout": null
+        },
+        {
+          "pin": "_18354_/ZN",
+          "cell": "_18354_",
+          "cell_type": "AND2_X1",
+          "incremental_delay": 0.05,
+          "arrival": 1.62,
+          "fanout": 2
+        },
+        {
+          "pin": "_18356_/B1",
+          "cell": "_18356_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.62,
+          "fanout": null
+        },
+        {
+          "pin": "_18356_/ZN",
+          "cell": "_18356_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.03,
+          "arrival": 1.65,
+          "fanout": 1
+        },
+        {
+          "pin": "_18357_/A3",
+          "cell": "_18357_",
+          "cell_type": "NAND3_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.65,
+          "fanout": null
+        },
+        {
+          "pin": "_18357_/ZN",
+          "cell": "_18357_",
+          "cell_type": "NAND3_X1",
+          "incremental_delay": 0.04,
+          "arrival": 1.69,
+          "fanout": 4
+        },
+        {
+          "pin": "_18361_/A1",
+          "cell": "_18361_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.69,
+          "fanout": null
+        },
+        {
+          "pin": "_18361_/ZN",
+          "cell": "_18361_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 1.75,
+          "fanout": 2
+        },
+        {
+          "pin": "_26127_/A2",
+          "cell": "_26127_",
+          "cell_type": "NOR2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.76,
+          "fanout": null
+        },
+        {
+          "pin": "_26127_/ZN",
+          "cell": "_26127_",
+          "cell_type": "NOR2_X1",
+          "incremental_delay": 0.02,
+          "arrival": 1.78,
+          "fanout": 1
+        },
+        {
+          "pin": "_26131_/B1",
+          "cell": "_26131_",
+          "cell_type": "OAI221_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.78,
+          "fanout": null
+        },
+        {
+          "pin": "_26131_/ZN",
+          "cell": "_26131_",
+          "cell_type": "OAI221_X1",
+          "incremental_delay": 0.1,
+          "arrival": 1.88,
+          "fanout": 3
+        },
+        {
+          "pin": "_26133_/A",
+          "cell": "_26133_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.88,
+          "fanout": null
+        },
+        {
+          "pin": "_26133_/ZN",
+          "cell": "_26133_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.04,
+          "arrival": 1.92,
+          "fanout": 2
+        },
+        {
+          "pin": "_26373_/B",
+          "cell": "_26373_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.92,
+          "fanout": null
+        },
+        {
+          "pin": "_26373_/Z",
+          "cell": "_26373_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.07,
+          "arrival": 1.99,
+          "fanout": 2
+        },
+        {
+          "pin": "output248/A",
+          "cell": "output248",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.99,
+          "fanout": null
+        },
+        {
+          "pin": "output248/Z",
+          "cell": "output248",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.03,
+          "arrival": 2.01,
+          "fanout": 1
+        },
+        {
+          "pin": "instr_addr_o[31]",
+          "cell": "instr_addr_o[31]",
+          "cell_type": "out",
+          "incremental_delay": 0.0,
+          "arrival": 2.01,
+          "fanout": null
+        }
+      ],
+      "depth": 31,
+      "cells": [
+        "if_stage_i.instr_rdata_id_o[20]$_DFFE_PP_",
+        "rebuffer2622",
+        "place2504",
+        "place2503",
+        "place2502",
+        "_14822_",
+        "_14824_",
+        "_14826_",
+        "_14827_",
+        "_14850_",
+        "place2297",
+        "_18892_",
+        "_18893_",
+        "_18895_",
+        "_26878_",
+        "_18254_",
+        "_18255_",
+        "_18290_",
+        "_18291_",
+        "_18299_",
+        "place1998",
+        "_18300_",
+        "_18353_",
+        "_18354_",
+        "_18356_",
+        "_18357_",
+        "_18361_",
+        "_26127_",
+        "_26131_",
+        "_26133_",
+        "_26373_",
+        "output248",
+        "instr_addr_o[31]"
+      ]
+    },
+    {
+      "startpoint": "core_clock_gate_i.en_latch$_DLATCH_N_",
+      "endpoint": "_26153_",
+      "path_group": "gated",
+      "path_type": "max",
+      "slack": 0.75,
+      "arrival_time": -1.5,
+      "required_time": 2.25,
+      "points": [
+        {
+          "pin": "core_clock_gate_i.en_latch$_DLATCH_N_/Q",
+          "cell": "core_clock_gate_i.en_latch$_DLATCH_N_",
+          "cell_type": "DLL_X1",
+          "incremental_delay": 0.11,
+          "arrival": 1.5,
+          "fanout": 1
+        },
+        {
+          "pin": "_26153_/A1",
+          "cell": "_26153_",
+          "cell_type": "AND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.5,
+          "fanout": null
+        }
+      ],
+      "depth": 2,
+      "cells": [
+        "core_clock_gate_i.en_latch$_DLATCH_N_",
+        "_26153_"
+      ]
+    },
+    {
+      "startpoint": "rst_ni",
+      "endpoint": "gen_regfile_ff.register_file_i.rf_reg[278]$_DFFE_PN0P_",
+      "path_group": "asynchronous",
+      "path_type": "max",
+      "slack": 1.2,
+      "arrival_time": -1.32,
+      "required_time": 2.52,
+      "points": [
+        {
+          "pin": "rst_ni",
+          "cell": "rst_ni",
+          "cell_type": "in",
+          "incremental_delay": 0.0,
+          "arrival": 0.72,
+          "fanout": 1
+        },
+        {
+          "pin": "input155/A",
+          "cell": "input155",
+          "cell_type": "CLKBUF_X3",
+          "incremental_delay": 0.0,
+          "arrival": 0.73,
+          "fanout": null
+        },
+        {
+          "pin": "input155/Z",
+          "cell": "input155",
+          "cell_type": "CLKBUF_X3",
+          "incremental_delay": 0.08,
+          "arrival": 0.8,
+          "fanout": 39
+        },
+        {
+          "pin": "place2585/A",
+          "cell": "place2585",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.06,
+          "arrival": 0.87,
+          "fanout": null
+        },
+        {
+          "pin": "place2585/Z",
+          "cell": "place2585",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.06,
+          "arrival": 0.93,
+          "fanout": 171
+        },
+        {
+          "pin": "place2584/A",
+          "cell": "place2584",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.11,
+          "arrival": 1.04,
+          "fanout": null
+        },
+        {
+          "pin": "place2584/Z",
+          "cell": "place2584",
+          "cell_type": "BUF_X4",
+          "incremental_delay": 0.13,
+          "arrival": 1.17,
+          "fanout": 87
+        },
+        {
+          "pin": "place2583/A",
+          "cell": "place2583",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.02,
+          "arrival": 1.18,
+          "fanout": null
+        },
+        {
+          "pin": "place2583/Z",
+          "cell": "place2583",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.13,
+          "arrival": 1.31,
+          "fanout": 20
+        },
+        {
+          "pin": "gen_regfile_ff.register_file_i.rf_reg[278]$_DFFE_PN0P_/RN",
+          "cell": "gen_regfile_ff.register_file_i.rf_reg[278]$_DFFE_PN0P_",
+          "cell_type": "DFFR_X1",
+          "incremental_delay": 0.0,
+          "arrival": 1.32,
+          "fanout": null
+        }
+      ],
+      "depth": 4,
+      "cells": [
+        "rst_ni",
+        "input155",
+        "place2585",
+        "place2584",
+        "place2583",
+        "gen_regfile_ff.register_file_i.rf_reg[278]$_DFFE_PN0P_"
+      ]
+    }
+  ],
+  "scope_note": "Fanout and recurrence cover only paths printed by OpenROAD STA; they are not a full-chip connectivity analysis."
+}

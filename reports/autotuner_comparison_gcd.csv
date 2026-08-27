@@ -1,0 +1,4 @@
+method,run_or_trial,policy,trials,wns,tns,cell_area,core_area,utilization,wirelength,congestion,drc,runtime_sec
+Default ORFS,gcd_nangate45_20260825_205754_eb60f3,reference,1,-0.171,-7.6,970.0,1076.77,0.9,6277.0,0.0,0,63.0
+FlowPilot,gcd_nangate45_20260825_214011_6ed071,timing,4,-0.168,-7.5,937.0,1076.77,0.87,5842.0,0.0,0,71.0
+OpenROAD AutoTuner,28906_00003,"random, seed=42",4,-0.170294,-7.5104,935.256,1076.77,0.868577,5812.0,0.0,0,94.34876275062561

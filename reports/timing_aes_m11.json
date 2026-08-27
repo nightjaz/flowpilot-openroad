@@ -1,0 +1,1172 @@
+{
+  "path_type": "max",
+  "source_reports": [
+    "/home/prajakta/OpenROAD-flow-scripts/flow/reports/nangate45/aes/aes_nangate45_20260826_082222_7f6a77/6_finish.rpt"
+  ],
+  "sampled_path_count": 3,
+  "worst_slack": -0.01,
+  "path_depths": [
+    12,
+    14,
+    1
+  ],
+  "repeated_cells": [
+    {
+      "cell": "_11961_",
+      "path_count": 1
+    },
+    {
+      "cell": "_11962_",
+      "path_count": 1
+    },
+    {
+      "cell": "_11963_",
+      "path_count": 1
+    },
+    {
+      "cell": "_11964_",
+      "path_count": 1
+    },
+    {
+      "cell": "_11966_",
+      "path_count": 1
+    },
+    {
+      "cell": "_11981_",
+      "path_count": 1
+    },
+    {
+      "cell": "_12026_",
+      "path_count": 1
+    },
+    {
+      "cell": "_12027_",
+      "path_count": 1
+    },
+    {
+      "cell": "_12037_",
+      "path_count": 1
+    },
+    {
+      "cell": "_12038_",
+      "path_count": 1
+    }
+  ],
+  "high_fanout": [
+    {
+      "cell": "_14257_",
+      "fanout": 36
+    },
+    {
+      "cell": "_20691_",
+      "fanout": 22
+    },
+    {
+      "cell": "_22531_",
+      "fanout": 7
+    },
+    {
+      "cell": "_17329_",
+      "fanout": 3
+    },
+    {
+      "cell": "_20695_",
+      "fanout": 2
+    },
+    {
+      "cell": "input129",
+      "fanout": 2
+    },
+    {
+      "cell": "_17474_",
+      "fanout": 1
+    },
+    {
+      "cell": "_17477_",
+      "fanout": 1
+    },
+    {
+      "cell": "_17478_",
+      "fanout": 1
+    },
+    {
+      "cell": "_17492_",
+      "fanout": 1
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pin": "ld",
+        "cell": "ld",
+        "cell_type": "in",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "input129/A",
+        "cell": "input129",
+        "cell_type": "CLKBUF_X3",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "input129/Z",
+        "cell": "input129",
+        "cell_type": "CLKBUF_X3",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_14257_/A",
+        "cell": "_14257_",
+        "cell_type": "INV_X16",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_14257_/ZN",
+        "cell": "_14257_",
+        "cell_type": "INV_X16",
+        "max_reported_fanout": 36,
+        "path_count": 1
+      },
+      {
+        "pin": "_20695_/S",
+        "cell": "_20695_",
+        "cell_type": "MUX2_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_20695_/Z",
+        "cell": "_20695_",
+        "cell_type": "MUX2_X2",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_20691_/A",
+        "cell": "_20691_",
+        "cell_type": "INV_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_20691_/ZN",
+        "cell": "_20691_",
+        "cell_type": "INV_X2",
+        "max_reported_fanout": 22,
+        "path_count": 1
+      },
+      {
+        "pin": "_22531_/A1",
+        "cell": "_22531_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_22531_/ZN",
+        "cell": "_22531_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": 7,
+        "path_count": 1
+      },
+      {
+        "pin": "_17329_/A2",
+        "cell": "_17329_",
+        "cell_type": "NOR2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17329_/ZN",
+        "cell": "_17329_",
+        "cell_type": "NOR2_X1",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "_17474_/B1",
+        "cell": "_17474_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17474_/ZN",
+        "cell": "_17474_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_17477_/A2",
+        "cell": "_17477_",
+        "cell_type": "NAND3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17477_/ZN",
+        "cell": "_17477_",
+        "cell_type": "NAND3_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_17478_/B1",
+        "cell": "_17478_",
+        "cell_type": "AOI221_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17478_/ZN",
+        "cell": "_17478_",
+        "cell_type": "AOI221_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_17492_/A",
+        "cell": "_17492_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17492_/Z",
+        "cell": "_17492_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_17518_/B1",
+        "cell": "_17518_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_17518_/ZN",
+        "cell": "_17518_",
+        "cell_type": "OAI21_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "place5101/A",
+        "cell": "place5101",
+        "cell_type": "BUF_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place5101/Z",
+        "cell": "place5101",
+        "cell_type": "BUF_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "u0.u2.d[3]$_DFF_P_/D",
+        "cell": "u0.u2.d[3]$_DFF_P_",
+        "cell_type": "DFF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "sa02_sr[1]$_DFF_P_/Q",
+        "cell": "sa02_sr[1]$_DFF_P_",
+        "cell_type": "DFF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_11961_/ZN",
+        "cell": "_11961_",
+        "cell_type": "XNOR2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_11962_/ZN",
+        "cell": "_11962_",
+        "cell_type": "XNOR2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_11963_/ZN",
+        "cell": "_11963_",
+        "cell_type": "XNOR2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_11964_/Z",
+        "cell": "_11964_",
+        "cell_type": "MUX2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_11966_/Z",
+        "cell": "_11966_",
+        "cell_type": "XOR2_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place7119/Z",
+        "cell": "place7119",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_11981_/ZN",
+        "cell": "_11981_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_12026_/ZN",
+        "cell": "_12026_",
+        "cell_type": "AOI221_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_12027_/ZN",
+        "cell": "_12027_",
+        "cell_type": "NOR3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_12037_/ZN",
+        "cell": "_12037_",
+        "cell_type": "AOI221_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_12038_/ZN",
+        "cell": "_12038_",
+        "cell_type": "AND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_12039_/ZN",
+        "cell": "_12039_",
+        "cell_type": "AOI21_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_12101_/ZN",
+        "cell": "_12101_",
+        "cell_type": "AOI22_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place5107/Z",
+        "cell": "place5107",
+        "cell_type": "BUF_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "sa33_sr[7]$_DFF_P_/D",
+        "cell": "sa33_sr[7]$_DFF_P_",
+        "cell_type": "DFF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "text_out[40]$_DFF_P_/Q",
+        "cell": "text_out[40]$_DFF_P_",
+        "cell_type": "DFF_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "output322/A",
+        "cell": "output322",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "output322/Z",
+        "cell": "output322",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "text_out[40]",
+        "cell": "text_out[40]",
+        "cell_type": "out",
+        "max_reported_fanout": null,
+        "path_count": 1
+      }
+    ],
+    "edges": [
+      {
+        "source": "ld",
+        "target": "input129/A",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "input129/A",
+        "target": "input129/Z",
+        "delay": 0.05,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "input129/Z",
+        "target": "_14257_/A",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_14257_/A",
+        "target": "_14257_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_14257_/ZN",
+        "target": "_20695_/S",
+        "delay": 0.04,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_20695_/S",
+        "target": "_20695_/Z",
+        "delay": 0.09,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_20695_/Z",
+        "target": "_20691_/A",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_20691_/A",
+        "target": "_20691_/ZN",
+        "delay": 0.06,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_20691_/ZN",
+        "target": "_22531_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_22531_/A1",
+        "target": "_22531_/ZN",
+        "delay": 0.06,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_22531_/ZN",
+        "target": "_17329_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17329_/A2",
+        "target": "_17329_/ZN",
+        "delay": 0.07,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17329_/ZN",
+        "target": "_17474_/B1",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17474_/B1",
+        "target": "_17474_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17474_/ZN",
+        "target": "_17477_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17477_/A2",
+        "target": "_17477_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17477_/ZN",
+        "target": "_17478_/B1",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17478_/B1",
+        "target": "_17478_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17478_/ZN",
+        "target": "_17492_/A",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17492_/A",
+        "target": "_17492_/Z",
+        "delay": 0.06,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17492_/Z",
+        "target": "_17518_/B1",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17518_/B1",
+        "target": "_17518_/ZN",
+        "delay": 0.06,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_17518_/ZN",
+        "target": "place5101/A",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "place5101/A",
+        "target": "place5101/Z",
+        "delay": 0.04,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "place5101/Z",
+        "target": "u0.u2.d[3]$_DFF_P_/D",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "sa02_sr[1]$_DFF_P_/Q",
+        "target": "_11961_/ZN",
+        "delay": 0.05,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_11961_/ZN",
+        "target": "_11962_/ZN",
+        "delay": 0.05,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_11962_/ZN",
+        "target": "_11963_/ZN",
+        "delay": 0.06,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_11963_/ZN",
+        "target": "_11964_/Z",
+        "delay": 0.07,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_11964_/Z",
+        "target": "_11966_/Z",
+        "delay": 0.06,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_11966_/Z",
+        "target": "place7119/Z",
+        "delay": 0.03,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "place7119/Z",
+        "target": "_11981_/ZN",
+        "delay": 0.05,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_11981_/ZN",
+        "target": "_12026_/ZN",
+        "delay": 0.07,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_12026_/ZN",
+        "target": "_12027_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_12027_/ZN",
+        "target": "_12037_/ZN",
+        "delay": 0.07,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_12037_/ZN",
+        "target": "_12038_/ZN",
+        "delay": 0.04,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_12038_/ZN",
+        "target": "_12039_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_12039_/ZN",
+        "target": "_12101_/ZN",
+        "delay": 0.06,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "_12101_/ZN",
+        "target": "place5107/Z",
+        "delay": 0.04,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "place5107/Z",
+        "target": "sa33_sr[7]$_DFF_P_/D",
+        "delay": 0.0,
+        "worst_slack": -0.01,
+        "path_count": 1
+      },
+      {
+        "source": "text_out[40]$_DFF_P_/Q",
+        "target": "output322/A",
+        "delay": 0.0,
+        "worst_slack": 0.54,
+        "path_count": 1
+      },
+      {
+        "source": "output322/A",
+        "target": "output322/Z",
+        "delay": 0.03,
+        "worst_slack": 0.54,
+        "path_count": 1
+      },
+      {
+        "source": "output322/Z",
+        "target": "text_out[40]",
+        "delay": 0.0,
+        "worst_slack": 0.54,
+        "path_count": 1
+      }
+    ]
+  },
+  "paths": [
+    {
+      "startpoint": "ld",
+      "endpoint": "u0.u2.d[3]$_DFF_P_",
+      "path_group": "clk",
+      "path_type": "max",
+      "slack": -0.01,
+      "arrival_time": -0.99,
+      "required_time": 0.98,
+      "points": [
+        {
+          "pin": "ld",
+          "cell": "ld",
+          "cell_type": "in",
+          "incremental_delay": 0.0,
+          "arrival": 0.37,
+          "fanout": 1
+        },
+        {
+          "pin": "input129/A",
+          "cell": "input129",
+          "cell_type": "CLKBUF_X3",
+          "incremental_delay": 0.0,
+          "arrival": 0.37,
+          "fanout": null
+        },
+        {
+          "pin": "input129/Z",
+          "cell": "input129",
+          "cell_type": "CLKBUF_X3",
+          "incremental_delay": 0.05,
+          "arrival": 0.42,
+          "fanout": 2
+        },
+        {
+          "pin": "_14257_/A",
+          "cell": "_14257_",
+          "cell_type": "INV_X16",
+          "incremental_delay": 0.0,
+          "arrival": 0.42,
+          "fanout": null
+        },
+        {
+          "pin": "_14257_/ZN",
+          "cell": "_14257_",
+          "cell_type": "INV_X16",
+          "incremental_delay": 0.02,
+          "arrival": 0.44,
+          "fanout": 36
+        },
+        {
+          "pin": "_20695_/S",
+          "cell": "_20695_",
+          "cell_type": "MUX2_X2",
+          "incremental_delay": 0.04,
+          "arrival": 0.49,
+          "fanout": null
+        },
+        {
+          "pin": "_20695_/Z",
+          "cell": "_20695_",
+          "cell_type": "MUX2_X2",
+          "incremental_delay": 0.09,
+          "arrival": 0.57,
+          "fanout": 2
+        },
+        {
+          "pin": "_20691_/A",
+          "cell": "_20691_",
+          "cell_type": "INV_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.57,
+          "fanout": null
+        },
+        {
+          "pin": "_20691_/ZN",
+          "cell": "_20691_",
+          "cell_type": "INV_X2",
+          "incremental_delay": 0.06,
+          "arrival": 0.64,
+          "fanout": 22
+        },
+        {
+          "pin": "_22531_/A1",
+          "cell": "_22531_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.64,
+          "fanout": null
+        },
+        {
+          "pin": "_22531_/ZN",
+          "cell": "_22531_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.7,
+          "fanout": 7
+        },
+        {
+          "pin": "_17329_/A2",
+          "cell": "_17329_",
+          "cell_type": "NOR2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.7,
+          "fanout": null
+        },
+        {
+          "pin": "_17329_/ZN",
+          "cell": "_17329_",
+          "cell_type": "NOR2_X1",
+          "incremental_delay": 0.07,
+          "arrival": 0.77,
+          "fanout": 3
+        },
+        {
+          "pin": "_17474_/B1",
+          "cell": "_17474_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.77,
+          "fanout": null
+        },
+        {
+          "pin": "_17474_/ZN",
+          "cell": "_17474_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.02,
+          "arrival": 0.79,
+          "fanout": 1
+        },
+        {
+          "pin": "_17477_/A2",
+          "cell": "_17477_",
+          "cell_type": "NAND3_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.79,
+          "fanout": null
+        },
+        {
+          "pin": "_17477_/ZN",
+          "cell": "_17477_",
+          "cell_type": "NAND3_X1",
+          "incremental_delay": 0.02,
+          "arrival": 0.81,
+          "fanout": 1
+        },
+        {
+          "pin": "_17478_/B1",
+          "cell": "_17478_",
+          "cell_type": "AOI221_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.81,
+          "fanout": null
+        },
+        {
+          "pin": "_17478_/ZN",
+          "cell": "_17478_",
+          "cell_type": "AOI221_X1",
+          "incremental_delay": 0.02,
+          "arrival": 0.83,
+          "fanout": 1
+        },
+        {
+          "pin": "_17492_/A",
+          "cell": "_17492_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.83,
+          "fanout": null
+        },
+        {
+          "pin": "_17492_/Z",
+          "cell": "_17492_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.9,
+          "fanout": 1
+        },
+        {
+          "pin": "_17518_/B1",
+          "cell": "_17518_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.9,
+          "fanout": null
+        },
+        {
+          "pin": "_17518_/ZN",
+          "cell": "_17518_",
+          "cell_type": "OAI21_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.96,
+          "fanout": 1
+        },
+        {
+          "pin": "place5101/A",
+          "cell": "place5101",
+          "cell_type": "BUF_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.96,
+          "fanout": null
+        },
+        {
+          "pin": "place5101/Z",
+          "cell": "place5101",
+          "cell_type": "BUF_X2",
+          "incremental_delay": 0.04,
+          "arrival": 0.99,
+          "fanout": 1
+        },
+        {
+          "pin": "u0.u2.d[3]$_DFF_P_/D",
+          "cell": "u0.u2.d[3]$_DFF_P_",
+          "cell_type": "DFF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.99,
+          "fanout": null
+        }
+      ],
+      "depth": 12,
+      "cells": [
+        "ld",
+        "input129",
+        "_14257_",
+        "_20695_",
+        "_20691_",
+        "_22531_",
+        "_17329_",
+        "_17474_",
+        "_17477_",
+        "_17478_",
+        "_17492_",
+        "_17518_",
+        "place5101",
+        "u0.u2.d[3]$_DFF_P_"
+      ]
+    },
+    {
+      "startpoint": "sa02_sr[1]$_DFF_P_",
+      "endpoint": "sa33_sr[7]$_DFF_P_",
+      "path_group": "clk",
+      "path_type": "max",
+      "slack": -0.01,
+      "arrival_time": -0.99,
+      "required_time": 0.98,
+      "points": [
+        {
+          "pin": "sa02_sr[1]$_DFF_P_/Q",
+          "cell": "sa02_sr[1]$_DFF_P_",
+          "cell_type": "DFF_X1",
+          "incremental_delay": 0.12,
+          "arrival": 0.31,
+          "fanout": null
+        },
+        {
+          "pin": "_11961_/ZN",
+          "cell": "_11961_",
+          "cell_type": "XNOR2_X1",
+          "incremental_delay": 0.05,
+          "arrival": 0.36,
+          "fanout": null
+        },
+        {
+          "pin": "_11962_/ZN",
+          "cell": "_11962_",
+          "cell_type": "XNOR2_X1",
+          "incremental_delay": 0.05,
+          "arrival": 0.41,
+          "fanout": null
+        },
+        {
+          "pin": "_11963_/ZN",
+          "cell": "_11963_",
+          "cell_type": "XNOR2_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.47,
+          "fanout": null
+        },
+        {
+          "pin": "_11964_/Z",
+          "cell": "_11964_",
+          "cell_type": "MUX2_X1",
+          "incremental_delay": 0.07,
+          "arrival": 0.54,
+          "fanout": null
+        },
+        {
+          "pin": "_11966_/Z",
+          "cell": "_11966_",
+          "cell_type": "XOR2_X2",
+          "incremental_delay": 0.06,
+          "arrival": 0.6,
+          "fanout": null
+        },
+        {
+          "pin": "place7119/Z",
+          "cell": "place7119",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.03,
+          "arrival": 0.63,
+          "fanout": null
+        },
+        {
+          "pin": "_11981_/ZN",
+          "cell": "_11981_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.05,
+          "arrival": 0.68,
+          "fanout": null
+        },
+        {
+          "pin": "_12026_/ZN",
+          "cell": "_12026_",
+          "cell_type": "AOI221_X1",
+          "incremental_delay": 0.07,
+          "arrival": 0.75,
+          "fanout": null
+        },
+        {
+          "pin": "_12027_/ZN",
+          "cell": "_12027_",
+          "cell_type": "NOR3_X1",
+          "incremental_delay": 0.02,
+          "arrival": 0.77,
+          "fanout": null
+        },
+        {
+          "pin": "_12037_/ZN",
+          "cell": "_12037_",
+          "cell_type": "AOI221_X1",
+          "incremental_delay": 0.07,
+          "arrival": 0.84,
+          "fanout": null
+        },
+        {
+          "pin": "_12038_/ZN",
+          "cell": "_12038_",
+          "cell_type": "AND2_X1",
+          "incremental_delay": 0.04,
+          "arrival": 0.88,
+          "fanout": null
+        },
+        {
+          "pin": "_12039_/ZN",
+          "cell": "_12039_",
+          "cell_type": "AOI21_X1",
+          "incremental_delay": 0.02,
+          "arrival": 0.89,
+          "fanout": null
+        },
+        {
+          "pin": "_12101_/ZN",
+          "cell": "_12101_",
+          "cell_type": "AOI22_X1",
+          "incremental_delay": 0.06,
+          "arrival": 0.95,
+          "fanout": null
+        },
+        {
+          "pin": "place5107/Z",
+          "cell": "place5107",
+          "cell_type": "BUF_X2",
+          "incremental_delay": 0.04,
+          "arrival": 0.99,
+          "fanout": null
+        },
+        {
+          "pin": "sa33_sr[7]$_DFF_P_/D",
+          "cell": "sa33_sr[7]$_DFF_P_",
+          "cell_type": "DFF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.99,
+          "fanout": null
+        }
+      ],
+      "depth": 14,
+      "cells": [
+        "sa02_sr[1]$_DFF_P_",
+        "_11961_",
+        "_11962_",
+        "_11963_",
+        "_11964_",
+        "_11966_",
+        "place7119",
+        "_11981_",
+        "_12026_",
+        "_12027_",
+        "_12037_",
+        "_12038_",
+        "_12039_",
+        "_12101_",
+        "place5107",
+        "sa33_sr[7]$_DFF_P_"
+      ]
+    },
+    {
+      "startpoint": "text_out[40]$_DFF_P_",
+      "endpoint": "text_out[40]",
+      "path_group": "vclk_clk",
+      "path_type": "max",
+      "slack": 0.54,
+      "arrival_time": -0.33,
+      "required_time": 0.87,
+      "points": [
+        {
+          "pin": "text_out[40]$_DFF_P_/Q",
+          "cell": "text_out[40]$_DFF_P_",
+          "cell_type": "DFF_X1",
+          "incremental_delay": 0.11,
+          "arrival": 0.3,
+          "fanout": 1
+        },
+        {
+          "pin": "output322/A",
+          "cell": "output322",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.31,
+          "fanout": null
+        },
+        {
+          "pin": "output322/Z",
+          "cell": "output322",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.03,
+          "arrival": 0.33,
+          "fanout": 1
+        },
+        {
+          "pin": "text_out[40]",
+          "cell": "text_out[40]",
+          "cell_type": "out",
+          "incremental_delay": 0.0,
+          "arrival": 0.33,
+          "fanout": null
+        }
+      ],
+      "depth": 1,
+      "cells": [
+        "text_out[40]$_DFF_P_",
+        "output322",
+        "text_out[40]"
+      ]
+    }
+  ],
+  "scope_note": "Fanout and recurrence cover only paths printed by OpenROAD STA; they are not a full-chip connectivity analysis."
+}

@@ -1,0 +1,7 @@
+{
+  "PLACE_DENSITY_LB_ADDON": {
+    "type": "float",
+    "minmax": [0.0, 0.3],
+    "step": 0
+  }
+}

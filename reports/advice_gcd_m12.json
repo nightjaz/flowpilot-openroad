@@ -1,0 +1,18 @@
+{
+  "advice_id": "advice_8da4ec583288",
+  "run_id": "gcd_nangate45_20260825_214011_6ed071",
+  "provider": "file",
+  "model": "offline-validation-fixture",
+  "explanation": "The measured run is timing dominated: setup WNS and TNS remain negative while final routing overflow and DRC violations are zero. This makes a bounded timing-repair experiment more relevant than a routing-capacity change. Any benefit remains unmeasured until OpenROAD runs the proposal.",
+  "recommendations": [
+    {
+      "parameter": "SETUP_SLACK_MARGIN",
+      "value": 0.2,
+      "reason": "Try a bounded increase in setup repair effort while preserving the current clean-routing configuration."
+    }
+  ],
+  "rejected": [],
+  "created_at": "2026-08-26T21:59:46.142082+00:00",
+  "advisory_only": true,
+  "status": "accepted"
+}

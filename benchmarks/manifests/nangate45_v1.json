@@ -1,0 +1,12 @@
+{
+  "name": "nangate45_v1",
+  "platform": "nangate45",
+  "objective": "timing",
+  "initial_budget_per_design": 4,
+  "designs": [
+    {"name": "gcd", "class": "small arithmetic/control", "reason": "fast commissioning reference"},
+    {"name": "ibex", "class": "processor/control-heavy", "reason": "realistic pipelined RISC-V core"},
+    {"name": "aes", "class": "datapath-heavy", "reason": "wide repeated cryptographic datapath"}
+  ],
+  "policy": "Run the same objective and maximum budget for every design; retain failures and Pareto alternatives; never omit an unfavorable design."
+}

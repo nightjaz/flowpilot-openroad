@@ -1,0 +1,10 @@
+{
+  "explanation": "The measured run is timing dominated: setup WNS and TNS remain negative while final routing overflow and DRC violations are zero. This makes a bounded timing-repair experiment more relevant than a routing-capacity change. Any benefit remains unmeasured until OpenROAD runs the proposal.",
+  "recommended_experiments": [
+    {
+      "parameter": "SETUP_SLACK_MARGIN",
+      "value": 0.2,
+      "reason": "Try a bounded increase in setup repair effort while preserving the current clean-routing configuration."
+    }
+  ]
+}

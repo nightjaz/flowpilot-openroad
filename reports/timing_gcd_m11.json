@@ -1,0 +1,1217 @@
+{
+  "path_type": "max",
+  "source_reports": [
+    "/home/prajakta/OpenROAD-flow-scripts/flow/reports/nangate45/gcd/gcd_nangate45_20260825_214011_6ed071/6_finish.rpt"
+  ],
+  "sampled_path_count": 2,
+  "worst_slack": -0.18,
+  "path_depths": [
+    14,
+    11
+  ],
+  "repeated_cells": [
+    {
+      "cell": "_530_",
+      "path_count": 2
+    },
+    {
+      "cell": "_532_",
+      "path_count": 2
+    },
+    {
+      "cell": "_534_",
+      "path_count": 2
+    },
+    {
+      "cell": "_672_",
+      "path_count": 2
+    },
+    {
+      "cell": "dpath.a_reg.out[5]$_DFFE_PP_",
+      "path_count": 2
+    },
+    {
+      "cell": "_673_",
+      "path_count": 1
+    },
+    {
+      "cell": "_675_",
+      "path_count": 1
+    },
+    {
+      "cell": "_676_",
+      "path_count": 1
+    },
+    {
+      "cell": "_677_",
+      "path_count": 1
+    },
+    {
+      "cell": "_679_",
+      "path_count": 1
+    }
+  ],
+  "high_fanout": [
+    {
+      "cell": "place172",
+      "fanout": 8
+    },
+    {
+      "cell": "_745_",
+      "fanout": 4
+    },
+    {
+      "cell": "dpath.a_reg.out[5]$_DFFE_PP_",
+      "fanout": 4
+    },
+    {
+      "cell": "_672_",
+      "fanout": 3
+    },
+    {
+      "cell": "_675_",
+      "fanout": 3
+    },
+    {
+      "cell": "_840_",
+      "fanout": 3
+    },
+    {
+      "cell": "_530_",
+      "fanout": 2
+    },
+    {
+      "cell": "_532_",
+      "fanout": 2
+    },
+    {
+      "cell": "_534_",
+      "fanout": 2
+    },
+    {
+      "cell": "_679_",
+      "fanout": 2
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "pin": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+        "cell": "dpath.a_reg.out[5]$_DFFE_PP_",
+        "cell_type": "DFF_X1",
+        "max_reported_fanout": 4,
+        "path_count": 2
+      },
+      {
+        "pin": "_530_/A",
+        "cell": "_530_",
+        "cell_type": "INV_X2",
+        "max_reported_fanout": null,
+        "path_count": 2
+      },
+      {
+        "pin": "_530_/ZN",
+        "cell": "_530_",
+        "cell_type": "INV_X2",
+        "max_reported_fanout": 2,
+        "path_count": 2
+      },
+      {
+        "pin": "_532_/A1",
+        "cell": "_532_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": null,
+        "path_count": 2
+      },
+      {
+        "pin": "_532_/ZN",
+        "cell": "_532_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": 2,
+        "path_count": 2
+      },
+      {
+        "pin": "_534_/A1",
+        "cell": "_534_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": null,
+        "path_count": 2
+      },
+      {
+        "pin": "_534_/ZN",
+        "cell": "_534_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": 2,
+        "path_count": 2
+      },
+      {
+        "pin": "_672_/A2",
+        "cell": "_672_",
+        "cell_type": "NOR2_X4",
+        "max_reported_fanout": null,
+        "path_count": 2
+      },
+      {
+        "pin": "_672_/ZN",
+        "cell": "_672_",
+        "cell_type": "NOR2_X4",
+        "max_reported_fanout": 3,
+        "path_count": 2
+      },
+      {
+        "pin": "_693_/A2",
+        "cell": "_693_",
+        "cell_type": "AND2_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_693_/ZN",
+        "cell": "_693_",
+        "cell_type": "AND2_X4",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_736_/A2",
+        "cell": "_736_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_736_/ZN",
+        "cell": "_736_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_738_/A1",
+        "cell": "_738_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_738_/ZN",
+        "cell": "_738_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "_745_/A1",
+        "cell": "_745_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_745_/ZN",
+        "cell": "_745_",
+        "cell_type": "NAND2_X4",
+        "max_reported_fanout": 4,
+        "path_count": 1
+      },
+      {
+        "pin": "_840_/B1",
+        "cell": "_840_",
+        "cell_type": "AOI21_X4",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_840_/ZN",
+        "cell": "_840_",
+        "cell_type": "AOI21_X4",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "place172/A",
+        "cell": "place172",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "place172/Z",
+        "cell": "place172",
+        "cell_type": "BUF_X8",
+        "max_reported_fanout": 8,
+        "path_count": 1
+      },
+      {
+        "pin": "_938_/A1",
+        "cell": "_938_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_938_/ZN",
+        "cell": "_938_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_941_/A1",
+        "cell": "_941_",
+        "cell_type": "NAND3_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_941_/ZN",
+        "cell": "_941_",
+        "cell_type": "NAND3_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_943_/A1",
+        "cell": "_943_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_943_/ZN",
+        "cell": "_943_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_944_/A",
+        "cell": "_944_",
+        "cell_type": "INV_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_944_/ZN",
+        "cell": "_944_",
+        "cell_type": "INV_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "dpath.a_reg.out[0]$_DFFE_PP_/D",
+        "cell": "dpath.a_reg.out[0]$_DFFE_PP_",
+        "cell_type": "DFF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "rebuffer303/A",
+        "cell": "rebuffer303",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "rebuffer303/Z",
+        "cell": "rebuffer303",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_673_/B1",
+        "cell": "_673_",
+        "cell_type": "AOI21_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_673_/ZN",
+        "cell": "_673_",
+        "cell_type": "AOI21_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_675_/A2",
+        "cell": "_675_",
+        "cell_type": "NAND2_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_675_/ZN",
+        "cell": "_675_",
+        "cell_type": "NAND2_X2",
+        "max_reported_fanout": 3,
+        "path_count": 1
+      },
+      {
+        "pin": "_676_/A2",
+        "cell": "_676_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_676_/ZN",
+        "cell": "_676_",
+        "cell_type": "NAND2_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_677_/A2",
+        "cell": "_677_",
+        "cell_type": "NAND2_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_677_/ZN",
+        "cell": "_677_",
+        "cell_type": "NAND2_X2",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "_679_/A",
+        "cell": "_679_",
+        "cell_type": "XNOR2_X2",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "_679_/ZN",
+        "cell": "_679_",
+        "cell_type": "XNOR2_X2",
+        "max_reported_fanout": 2,
+        "path_count": 1
+      },
+      {
+        "pin": "output42/A",
+        "cell": "output42",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": null,
+        "path_count": 1
+      },
+      {
+        "pin": "output42/Z",
+        "cell": "output42",
+        "cell_type": "BUF_X1",
+        "max_reported_fanout": 1,
+        "path_count": 1
+      },
+      {
+        "pin": "resp_msg[14]",
+        "cell": "resp_msg[14]",
+        "cell_type": "out",
+        "max_reported_fanout": null,
+        "path_count": 1
+      }
+    ],
+    "edges": [
+      {
+        "source": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+        "target": "_530_/A",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_530_/A",
+        "target": "_530_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_530_/ZN",
+        "target": "_532_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_532_/A1",
+        "target": "_532_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_532_/ZN",
+        "target": "_534_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_534_/A1",
+        "target": "_534_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_534_/ZN",
+        "target": "_672_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_672_/A2",
+        "target": "_672_/ZN",
+        "delay": 0.03,
+        "worst_slack": -0.18,
+        "path_count": 2
+      },
+      {
+        "source": "_672_/ZN",
+        "target": "_693_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_693_/A2",
+        "target": "_693_/ZN",
+        "delay": 0.03,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_693_/ZN",
+        "target": "_736_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_736_/A2",
+        "target": "_736_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_736_/ZN",
+        "target": "_738_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_738_/A1",
+        "target": "_738_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_738_/ZN",
+        "target": "_745_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_745_/A1",
+        "target": "_745_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_745_/ZN",
+        "target": "_840_/B1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_840_/B1",
+        "target": "_840_/ZN",
+        "delay": 0.03,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_840_/ZN",
+        "target": "place172/A",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "place172/A",
+        "target": "place172/Z",
+        "delay": 0.03,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "place172/Z",
+        "target": "_938_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_938_/A1",
+        "target": "_938_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_938_/ZN",
+        "target": "_941_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_941_/A1",
+        "target": "_941_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_941_/ZN",
+        "target": "_943_/A1",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_943_/A1",
+        "target": "_943_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_943_/ZN",
+        "target": "_944_/A",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_944_/A",
+        "target": "_944_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_944_/ZN",
+        "target": "dpath.a_reg.out[0]$_DFFE_PP_/D",
+        "delay": 0.0,
+        "worst_slack": -0.18,
+        "path_count": 1
+      },
+      {
+        "source": "_672_/ZN",
+        "target": "rebuffer303/A",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "rebuffer303/A",
+        "target": "rebuffer303/Z",
+        "delay": 0.03,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "rebuffer303/Z",
+        "target": "_673_/B1",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_673_/B1",
+        "target": "_673_/ZN",
+        "delay": 0.01,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_673_/ZN",
+        "target": "_675_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_675_/A2",
+        "target": "_675_/ZN",
+        "delay": 0.03,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_675_/ZN",
+        "target": "_676_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_676_/A2",
+        "target": "_676_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_676_/ZN",
+        "target": "_677_/A2",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_677_/A2",
+        "target": "_677_/ZN",
+        "delay": 0.02,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_677_/ZN",
+        "target": "_679_/A",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_679_/A",
+        "target": "_679_/ZN",
+        "delay": 0.04,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "_679_/ZN",
+        "target": "output42/A",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "output42/A",
+        "target": "output42/Z",
+        "delay": 0.03,
+        "worst_slack": -0.17,
+        "path_count": 1
+      },
+      {
+        "source": "output42/Z",
+        "target": "resp_msg[14]",
+        "delay": 0.0,
+        "worst_slack": -0.17,
+        "path_count": 1
+      }
+    ]
+  },
+  "paths": [
+    {
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_",
+      "endpoint": "dpath.a_reg.out[0]$_DFFE_PP_",
+      "path_group": "core_clock",
+      "path_type": "max",
+      "slack": -0.18,
+      "arrival_time": -0.47,
+      "required_time": 0.29,
+      "points": [
+        {
+          "pin": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+          "cell": "dpath.a_reg.out[5]$_DFFE_PP_",
+          "cell_type": "DFF_X1",
+          "incremental_delay": 0.11,
+          "arrival": 0.18,
+          "fanout": 4
+        },
+        {
+          "pin": "_530_/A",
+          "cell": "_530_",
+          "cell_type": "INV_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.18,
+          "fanout": null
+        },
+        {
+          "pin": "_530_/ZN",
+          "cell": "_530_",
+          "cell_type": "INV_X2",
+          "incremental_delay": 0.01,
+          "arrival": 0.2,
+          "fanout": 2
+        },
+        {
+          "pin": "_532_/A1",
+          "cell": "_532_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.2,
+          "fanout": null
+        },
+        {
+          "pin": "_532_/ZN",
+          "cell": "_532_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.02,
+          "arrival": 0.22,
+          "fanout": 2
+        },
+        {
+          "pin": "_534_/A1",
+          "cell": "_534_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.22,
+          "fanout": null
+        },
+        {
+          "pin": "_534_/ZN",
+          "cell": "_534_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.01,
+          "arrival": 0.23,
+          "fanout": 2
+        },
+        {
+          "pin": "_672_/A2",
+          "cell": "_672_",
+          "cell_type": "NOR2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.23,
+          "fanout": null
+        },
+        {
+          "pin": "_672_/ZN",
+          "cell": "_672_",
+          "cell_type": "NOR2_X4",
+          "incremental_delay": 0.03,
+          "arrival": 0.26,
+          "fanout": 3
+        },
+        {
+          "pin": "_693_/A2",
+          "cell": "_693_",
+          "cell_type": "AND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.26,
+          "fanout": null
+        },
+        {
+          "pin": "_693_/ZN",
+          "cell": "_693_",
+          "cell_type": "AND2_X4",
+          "incremental_delay": 0.03,
+          "arrival": 0.3,
+          "fanout": 2
+        },
+        {
+          "pin": "_736_/A2",
+          "cell": "_736_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.3,
+          "fanout": null
+        },
+        {
+          "pin": "_736_/ZN",
+          "cell": "_736_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.01,
+          "arrival": 0.31,
+          "fanout": 1
+        },
+        {
+          "pin": "_738_/A1",
+          "cell": "_738_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.31,
+          "fanout": null
+        },
+        {
+          "pin": "_738_/ZN",
+          "cell": "_738_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.01,
+          "arrival": 0.32,
+          "fanout": 2
+        },
+        {
+          "pin": "_745_/A1",
+          "cell": "_745_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.32,
+          "fanout": null
+        },
+        {
+          "pin": "_745_/ZN",
+          "cell": "_745_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.02,
+          "arrival": 0.34,
+          "fanout": 4
+        },
+        {
+          "pin": "_840_/B1",
+          "cell": "_840_",
+          "cell_type": "AOI21_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.35,
+          "fanout": null
+        },
+        {
+          "pin": "_840_/ZN",
+          "cell": "_840_",
+          "cell_type": "AOI21_X4",
+          "incremental_delay": 0.03,
+          "arrival": 0.38,
+          "fanout": 3
+        },
+        {
+          "pin": "place172/A",
+          "cell": "place172",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.0,
+          "arrival": 0.38,
+          "fanout": null
+        },
+        {
+          "pin": "place172/Z",
+          "cell": "place172",
+          "cell_type": "BUF_X8",
+          "incremental_delay": 0.03,
+          "arrival": 0.41,
+          "fanout": 8
+        },
+        {
+          "pin": "_938_/A1",
+          "cell": "_938_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.41,
+          "fanout": null
+        },
+        {
+          "pin": "_938_/ZN",
+          "cell": "_938_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.01,
+          "arrival": 0.42,
+          "fanout": 1
+        },
+        {
+          "pin": "_941_/A1",
+          "cell": "_941_",
+          "cell_type": "NAND3_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.42,
+          "fanout": null
+        },
+        {
+          "pin": "_941_/ZN",
+          "cell": "_941_",
+          "cell_type": "NAND3_X1",
+          "incremental_delay": 0.02,
+          "arrival": 0.44,
+          "fanout": 1
+        },
+        {
+          "pin": "_943_/A1",
+          "cell": "_943_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.44,
+          "fanout": null
+        },
+        {
+          "pin": "_943_/ZN",
+          "cell": "_943_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.01,
+          "arrival": 0.45,
+          "fanout": 1
+        },
+        {
+          "pin": "_944_/A",
+          "cell": "_944_",
+          "cell_type": "INV_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.46,
+          "fanout": null
+        },
+        {
+          "pin": "_944_/ZN",
+          "cell": "_944_",
+          "cell_type": "INV_X1",
+          "incremental_delay": 0.01,
+          "arrival": 0.47,
+          "fanout": 1
+        },
+        {
+          "pin": "dpath.a_reg.out[0]$_DFFE_PP_/D",
+          "cell": "dpath.a_reg.out[0]$_DFFE_PP_",
+          "cell_type": "DFF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.47,
+          "fanout": null
+        }
+      ],
+      "depth": 14,
+      "cells": [
+        "dpath.a_reg.out[5]$_DFFE_PP_",
+        "_530_",
+        "_532_",
+        "_534_",
+        "_672_",
+        "_693_",
+        "_736_",
+        "_738_",
+        "_745_",
+        "_840_",
+        "place172",
+        "_938_",
+        "_941_",
+        "_943_",
+        "_944_",
+        "dpath.a_reg.out[0]$_DFFE_PP_"
+      ]
+    },
+    {
+      "startpoint": "dpath.a_reg.out[5]$_DFFE_PP_",
+      "endpoint": "resp_msg[14]",
+      "path_group": "vclk_core_clock",
+      "path_type": "max",
+      "slack": -0.17,
+      "arrival_time": -0.44,
+      "required_time": 0.27,
+      "points": [
+        {
+          "pin": "dpath.a_reg.out[5]$_DFFE_PP_/Q",
+          "cell": "dpath.a_reg.out[5]$_DFFE_PP_",
+          "cell_type": "DFF_X1",
+          "incremental_delay": 0.11,
+          "arrival": 0.18,
+          "fanout": 4
+        },
+        {
+          "pin": "_530_/A",
+          "cell": "_530_",
+          "cell_type": "INV_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.18,
+          "fanout": null
+        },
+        {
+          "pin": "_530_/ZN",
+          "cell": "_530_",
+          "cell_type": "INV_X2",
+          "incremental_delay": 0.01,
+          "arrival": 0.2,
+          "fanout": 2
+        },
+        {
+          "pin": "_532_/A1",
+          "cell": "_532_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.2,
+          "fanout": null
+        },
+        {
+          "pin": "_532_/ZN",
+          "cell": "_532_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.02,
+          "arrival": 0.22,
+          "fanout": 2
+        },
+        {
+          "pin": "_534_/A1",
+          "cell": "_534_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.22,
+          "fanout": null
+        },
+        {
+          "pin": "_534_/ZN",
+          "cell": "_534_",
+          "cell_type": "NAND2_X4",
+          "incremental_delay": 0.01,
+          "arrival": 0.23,
+          "fanout": 2
+        },
+        {
+          "pin": "_672_/A2",
+          "cell": "_672_",
+          "cell_type": "NOR2_X4",
+          "incremental_delay": 0.0,
+          "arrival": 0.23,
+          "fanout": null
+        },
+        {
+          "pin": "_672_/ZN",
+          "cell": "_672_",
+          "cell_type": "NOR2_X4",
+          "incremental_delay": 0.03,
+          "arrival": 0.26,
+          "fanout": 3
+        },
+        {
+          "pin": "rebuffer303/A",
+          "cell": "rebuffer303",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.26,
+          "fanout": null
+        },
+        {
+          "pin": "rebuffer303/Z",
+          "cell": "rebuffer303",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.03,
+          "arrival": 0.29,
+          "fanout": 1
+        },
+        {
+          "pin": "_673_/B1",
+          "cell": "_673_",
+          "cell_type": "AOI21_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.29,
+          "fanout": null
+        },
+        {
+          "pin": "_673_/ZN",
+          "cell": "_673_",
+          "cell_type": "AOI21_X2",
+          "incremental_delay": 0.01,
+          "arrival": 0.31,
+          "fanout": 1
+        },
+        {
+          "pin": "_675_/A2",
+          "cell": "_675_",
+          "cell_type": "NAND2_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.31,
+          "fanout": null
+        },
+        {
+          "pin": "_675_/ZN",
+          "cell": "_675_",
+          "cell_type": "NAND2_X2",
+          "incremental_delay": 0.03,
+          "arrival": 0.33,
+          "fanout": 3
+        },
+        {
+          "pin": "_676_/A2",
+          "cell": "_676_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.33,
+          "fanout": null
+        },
+        {
+          "pin": "_676_/ZN",
+          "cell": "_676_",
+          "cell_type": "NAND2_X1",
+          "incremental_delay": 0.02,
+          "arrival": 0.35,
+          "fanout": 1
+        },
+        {
+          "pin": "_677_/A2",
+          "cell": "_677_",
+          "cell_type": "NAND2_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.35,
+          "fanout": null
+        },
+        {
+          "pin": "_677_/ZN",
+          "cell": "_677_",
+          "cell_type": "NAND2_X2",
+          "incremental_delay": 0.02,
+          "arrival": 0.37,
+          "fanout": 1
+        },
+        {
+          "pin": "_679_/A",
+          "cell": "_679_",
+          "cell_type": "XNOR2_X2",
+          "incremental_delay": 0.0,
+          "arrival": 0.37,
+          "fanout": null
+        },
+        {
+          "pin": "_679_/ZN",
+          "cell": "_679_",
+          "cell_type": "XNOR2_X2",
+          "incremental_delay": 0.04,
+          "arrival": 0.41,
+          "fanout": 2
+        },
+        {
+          "pin": "output42/A",
+          "cell": "output42",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.0,
+          "arrival": 0.41,
+          "fanout": null
+        },
+        {
+          "pin": "output42/Z",
+          "cell": "output42",
+          "cell_type": "BUF_X1",
+          "incremental_delay": 0.03,
+          "arrival": 0.44,
+          "fanout": 1
+        },
+        {
+          "pin": "resp_msg[14]",
+          "cell": "resp_msg[14]",
+          "cell_type": "out",
+          "incremental_delay": 0.0,
+          "arrival": 0.44,
+          "fanout": null
+        }
+      ],
+      "depth": 11,
+      "cells": [
+        "dpath.a_reg.out[5]$_DFFE_PP_",
+        "_530_",
+        "_532_",
+        "_534_",
+        "_672_",
+        "rebuffer303",
+        "_673_",
+        "_675_",
+        "_676_",
+        "_677_",
+        "_679_",
+        "output42",
+        "resp_msg[14]"
+      ]
+    }
+  ],
+  "scope_note": "Fanout and recurrence cover only paths printed by OpenROAD STA; they are not a full-chip connectivity analysis."
+}

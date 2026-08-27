@@ -1,0 +1,20 @@
+# Exact excerpts preserved from gcd_nangate45_20260825_214011_6ed071.
+# Source: ORFS console output; non-adjacent sections are intentionally joined.
+Placement density is 0.8280000066757203, computed from PLACE_DENSITY_LB_ADDON  0.3 and lower bound 0.7400000095367432
+[INFO IFP-0102] Core area:                         1076.768 um^2
+    final |       2 |      57 |        4 |      0 |     7 |    +5.1% |   -0.168 |       -6.2 |       -7.5 |     51 | dpath.a_reg.out[9]$_DFFE_PP_/D
+No hold violations found.
+Total routing overflow: 0
+[INFO DRT-0199]   Number of violations = 0.
+Total wire length = 5842 um.
+Design area 937 um^2 87% utilization.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+1_synth                   .odb            0            113 51d0925da5800feaed89
+2_1_floorplan             .odb            3            133 e5f2cab307ca57b776ed
+3_3_place_gp              .odb            1            285 51ef46e0fbbc16a3db94
+4_1_cts                   .odb            5            143 5f719aa80523749310ee
+5_1_grt                   .odb           34            295 8c8da26fbf12936da588
+5_2_route                 .odb           25           1223 499485c053d2cb8c6944
+6_1_merge                                 1            426                  N/A
+6_report                                  2            239                  N/A
+Total                                    71           1223

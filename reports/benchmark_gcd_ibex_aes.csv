@@ -1,0 +1,4 @@
+design,status,baseline_run,best_run,baseline_wns,best_wns,wns_delta_ns,wns_improvement_pct,baseline_tns,best_tns,baseline_area,best_area,area_improvement_pct,baseline_wirelength,best_wirelength,wirelength_improvement_pct,best_congestion,best_drc,experiments,failures,measured_runtime_sec,pareto_points
+gcd,success,gcd_nangate45_20260825_205754_eb60f3,gcd_nangate45_20260825_214011_6ed071,-0.171,-0.168,0.0030000000000000027,1.7543859649122822,-7.6,-7.5,970.0,937.0,3.402061855670103,6277.0,5842.0,6.930062131591525,0.0,0,4,0,271.0,2
+ibex,success,ibex_nangate45_20260826_073735_f9f53f,ibex_nangate45_20260826_073735_f9f53f,0.001,0.001,0.0,,0.0,0.0,29367.0,29367.0,-0.0,271936.0,271936.0,-0.0,0.0,0,4,0,1699.0,2
+aes,success,aes_nangate45_20260826_080419_e0f125,aes_nangate45_20260826_082222_7f6a77,0.001,0.002,0.001,,0.0,0.0,19132.0,18694.0,2.289358143424629,224779.0,216817.0,3.5421458410260747,0.0,0,4,0,1378.0,1

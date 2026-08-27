@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset='utf-8'><title>FlowPilot gcd_nangate45_20260825_214011_6ed071</title><style>body{font:16px system-ui;max-width:900px;margin:40px auto;color:#172033}pre,.card{background:#f4f7fb;padding:24px;border-radius:12px}code{display:inline-block;color:#6246ea;background:#eeeaff;padding:3px 7px;border-radius:5px;margin:3px}table{border-collapse:collapse;width:100%}td{padding:8px;border-bottom:1px solid #dde3ed}.label{color:#5d6778}</style></head><body><h1>FlowPilot run report</h1><pre>Design: gcd
+Platform: nangate45
+Run: gcd_nangate45_20260825_214011_6ed071
+Status: success
+
+Timing
+------
+WNS: -0.168 ns
+TNS: -7.5 ns
+Setup violations: 51
+Hold violations: 0
+
+Physical
+--------
+Standard-cell area: 937
+Core area: 1077
+Utilization: 87%
+Wirelength: 5842
+Congestion: 0%
+DRC violations: 0
+
+Runtime
+-------
+Total: 71 s
+CPU: 504.2 s
+Peak memory: 1223 MB
+  Synthesis    0.00 s
+  Floorplan    3.00 s
+  Placement    1.00 s
+  Cts          5.00 s
+  Routing      59.00 s
+  Final        3.00 s
+</pre><h2>Parameters</h2><div class='card'><table><tr><td><code>PLACE_DENSITY_LB_ADDON</code></td><td>0.3</td></tr></table></div><h2>Diagnosis</h2><div class='card'><h3>Timing Dominated</h3><p class='label'>Confidence: 90% · Likely stage: Placement</p><ul><li>WNS=-0.168</li><li>TNS=-7.5</li><li>routing overflow is low</li><li>final utilization is high at 87.0%, but routing completed cleanly</li></ul><p><strong>Candidate knobs</strong><br><code>CLOCK_PERIOD</code><code>GPL_TIMING_DRIVEN</code><code>SETUP_SLACK_MARGIN</code></p></div></body></html>
